@@ -1,0 +1,229 @@
+/* 1. Barra superior corporativa (HeaderPanel) */
+.HeaderPanel,
+.HeaderPanel > .WebCon_Sizer,
+.HeaderPanel .WebCon_Inner,
+.HeaderPanel .WebCon_Content,
+.HeaderPanel .WebPanel,
+.HeaderPanel .WebCrumbs_Breadcrumb,
+.HeaderPanel .WebCrumbs_DropDown {
+  background-color: #0A2E25 !important;
+  color: #FFFFFF !important;
+}
+
+.HeaderPanel .WebCrumbs_Caption,
+.HeaderPanel .WebMenuButton,
+.HeaderPanel .WebMenuButton::before,
+.HeaderPanel .WebButton,
+.HeaderPanel span,
+.HeaderPanel a {
+  color: #FFFFFF !important;
+}
+
+/* 2. Separación lateral del grupo de tiles */
+.DcTilesGroup,
+.DcTilesGroup > .WebCon_Sizer {
+  padding: 10px 8px !important;
+  box-sizing: border-box !important;
+  background-color: transparent !important;
+}
+
+/* 3. Celda exterior de cada tile: transparente + padding para crear la separación central */
+.DcTile,
+.DcTile.WebHtmlBox,
+.DcTileWelcome,
+.DcTileWelcome.WebHtmlBox {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 6px !important;
+  box-sizing: border-box !important;
+}
+
+/* 4. Tarjeta interior: Bienvenido (oscura y redondeada) */
+.DcTileWelcome > .WebCon_Sizer,
+.DcTileWelcome .WebCon_Sizer {
+  background-color: #0A2E25 !important;
+  color: #FFFFFF !important;
+  border-radius: 10px !important;
+  border-top: 4px solid #0A2E25 !important;
+  box-shadow: 0 2px 6px rgba(10, 46, 37, 0.12) !important;
+  overflow: hidden !important;
+  transition: border-top-color 0.14s ease !important;
+}
+
+.DcTileWelcome:hover > .WebCon_Sizer,
+.DcTileWelcome:hover .WebCon_Sizer {
+  border-top-color: #34D399 !important;
+}
+
+.DcTileWelcome .Tile_Title {
+  color: #FFFFFF !important;
+}
+
+.DcTileWelcome .Tile_Subtitle {
+  color: #34D399 !important;
+  font-weight: 600 !important;
+}
+
+/* 5. Tarjetas interiores: Ligas, Equipos, Jugadores, Entrenadores, Posiciones */
+.DcTile > .WebCon_Sizer,
+.DcTile .WebCon_Sizer {
+  background-color: #FFFFFF !important;
+  border: 1px solid #D9E2DF !important;
+  border-top: 4px solid #0A2E25 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px rgba(10, 46, 37, 0.08) !important;
+  overflow: hidden !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-top-color 0.14s ease !important;
+}
+
+.DcTile:hover > .WebCon_Sizer,
+.DcTile:active > .WebCon_Sizer,
+.DcTile:hover .WebCon_Sizer,
+.DcTile:active .WebCon_Sizer {
+  border-top-color: #34D399 !important;
+  box-shadow: 0 6px 14px rgba(10, 46, 37, 0.14) !important;
+}
+
+.DcTile .Tile_Title {
+  color: #0A2E25 !important;
+}
+
+.DcTile .Tile_Subtitle {
+  color: #5B7069 !important;
+}
+
+/* 6. Sprint 3 - Fase 2: Estilos corporativos para listados (cWebList) */
+.DcList {
+  padding: 14px !important;
+  box-sizing: border-box !important;
+  background-color: transparent !important;
+}
+
+.DcList > .WebCon_Sizer {
+  background-color: #FFFFFF !important;
+  border: 1px solid #D9E2DF !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px rgba(10, 46, 37, 0.08) !important;
+  overflow: hidden !important;
+}
+
+.DcList .WebList_Head,
+.DcList .WebList_Head th,
+.DcList .WebList_Head th div,
+.DcList .WebList_Head th span {
+  background-color: #EBF2EF !important;
+  color: #0A2E25 !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.DcList .WebList_Head {
+  border-bottom: 1px solid #D9E2DF !important;
+}
+
+/* Filas neutras por defecto (sin resaltado azul inicial) */
+.DcList .WebList_Row,
+.DcList .WebList_Row.WebList_Selected {
+  background-color: #FFFFFF !important;
+  color: #10241E !important;
+  transition: background-color 0.12s ease;
+}
+
+.DcList .WebList_Row td:first-child {
+  border-left: 4px solid transparent !important;
+}
+
+/* Resaltado verde menta y línea vertical al pasar el ratón o pulsar */
+.DcList .WebList_Row:hover,
+.DcList .WebList_Row:active {
+  background-color: #E6F9F1 !important;
+  font-weight: 600;
+}
+
+.DcList .WebList_Row:hover td:first-child,
+.DcList .WebList_Row:active td:first-child {
+  border-left-color: #34D399 !important;
+}
+/* 7. Sprint 3 - Fase 2.2: Botones corporativos y formularios Zoom */
+.DcZoomPanel > .WebCon_Sizer {
+  padding: 14px !important;
+  box-sizing: border-box !important;
+}
+
+.DcBtnPrimary button,
+.DcBtnPrimary .WebButton {
+  background-color: #0A2E25 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  padding: 10px 16px !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+.DcBtnPrimary button:hover,
+.DcBtnPrimary button:active {
+  background-color: #34D399 !important;
+  color: #0A2E25 !important;
+}
+
+/* Ajuste de margen para listas embebidas dentro de un formulario Zoom */
+.DcEmbeddedList {
+  padding: 10px 0 0 0 !important;
+}
+/* Tarjeta blanca redondeada para formularios Zoom */
+.DcFormCard,
+.DcFormCard.WebGroup {
+  background-color: #FFFFFF !important;
+  border: 1px solid #D9E2DF !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px rgba(10, 46, 37, 0.08) !important;
+  padding: 12px 12px 4px 12px !important;
+  margin-bottom: 14px !important;
+  box-sizing: border-box !important;
+}
+
+.DcFormCard > .WebCon_Sizer,
+.DcFormCard .WebCon_Inner {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 8. Sprint 3 - Fase 3.2: Placeholder reutilizable para escudo / foto */
+.DcMediaPlaceholder {
+  background-color: transparent !important;
+  margin-bottom: 10px !important;
+}
+
+.DcMediaBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 10px;
+  border: 1.5px dashed #B8CDC5;
+  border-radius: 10px;
+  background-color: #F4F8F6;
+}
+
+.DcMediaCircle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #EBF2EF;
+  border: 2px solid #0A2E25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.DcMediaHint {
+  font-size: 12px;
+  color: #5B7069;
+  font-weight: 500;
+}
