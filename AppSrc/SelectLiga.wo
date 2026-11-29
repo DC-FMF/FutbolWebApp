@@ -13,7 +13,7 @@ Use ZoomLiga.wo
 Use cligaDataDictionary.dd
 
 Object oSelectLiga is a cWebView
-    Set psCaption to "SelectLiga"
+    Set psCaption to "Ligas"
     Set peWebViewStyle to wvsDrilldown
     Set peViewType to vtSelect
     Set piColumnCount to 12
@@ -23,34 +23,36 @@ Object oSelectLiga is a cWebView
     Object oliga_DD is a cligaDataDictionary
     End_Object 
 
-    Set Main_DD To oliga_DD
-    Set Server  To oliga_DD
+    Set Main_DD to oliga_DD
+    Set Server  to oliga_DD
 
 
     Object oList is a cWebList
         Set piColumnSpan to 0
-        Set psCSSClass to "MobileList"
+        Set psCSSClass to "MobileList DcList"
         Set pbServerOnRowClick to True
-        Set pbFillHeight to True
-        Set pbShowHeader to False
+        Set pbFillHeight to False
+        Set pbScroll to False
+        Set pbShowHeader to True
         Set piSortColumn to 0
 
         Object oligaNombre is a cWebColumn
             Entry_Item liga.Nombre
-            Set psCaption to "liga.Nombre"
-            Set piWidth to 1000
+            Set psCaption to "Competición"
+            Set piWidth to 420
         End_Object 
 
         Object oligaPais is a cWebColumn
             Entry_Item liga.Pais
-            Set psCaption to "liga.Pais"
-            Set piWidth to 500
+            Set psCaption to "País"
+            Set piWidth to 300
         End_Object 
 
         Object oligaEquipos is a cWebColumn
             Entry_Item liga.Equipos
-            Set psCaption to "liga.Equipos"
-            Set piWidth to 100
+            Set psCaption to "Equipos"
+            Set piWidth to 220
+            Set peAlign to alignRight
         End_Object 
 
         Object oDetailButton is a cWebColumnButton
@@ -156,4 +158,4 @@ Object oSelectLiga is a cWebView
     End_Procedure
 
 
-End_Object 
+End_Object

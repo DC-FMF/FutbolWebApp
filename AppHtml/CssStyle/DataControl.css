@@ -92,3 +92,102 @@
 .DcTile .Tile_Subtitle {
   color: #5B7069 !important;
 }
+
+/* 6. Sprint 3 - Fase 2: Estilos corporativos para listados (cWebList) */
+.DcList {
+  padding: 14px !important;
+  box-sizing: border-box !important;
+  background-color: transparent !important;
+}
+
+.DcList > .WebCon_Sizer {
+  background-color: #FFFFFF !important;
+  border: 1px solid #D9E2DF !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px rgba(10, 46, 37, 0.08) !important;
+  overflow: hidden !important;
+}
+
+.DcList .WebList_Head,
+.DcList .WebList_Head th,
+.DcList .WebList_Head th div,
+.DcList .WebList_Head th span {
+  background-color: #EBF2EF !important;
+  color: #0A2E25 !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.DcList .WebList_Head {
+  border-bottom: 1px solid #D9E2DF !important;
+}
+
+/* Filas neutras por defecto (sin resaltado azul inicial) */
+.DcList .WebList_Row,
+.DcList .WebList_Row.WebList_Selected {
+  background-color: #FFFFFF !important;
+  color: #10241E !important;
+  transition: background-color 0.12s ease;
+}
+
+.DcList .WebList_Row td:first-child {
+  border-left: 4px solid transparent !important;
+}
+
+/* Resaltado verde menta y línea vertical al pasar el ratón o pulsar */
+.DcList .WebList_Row:hover,
+.DcList .WebList_Row:active {
+  background-color: #E6F9F1 !important;
+  font-weight: 600;
+}
+
+.DcList .WebList_Row:hover td:first-child,
+.DcList .WebList_Row:active td:first-child {
+  border-left-color: #34D399 !important;
+}
+/* 7. Sprint 3 - Fase 2.2: Botones corporativos y formularios Zoom */
+.DcZoomPanel > .WebCon_Sizer {
+  padding: 14px !important;
+  box-sizing: border-box !important;
+}
+
+.DcBtnPrimary button,
+.DcBtnPrimary .WebButton {
+  background-color: #0A2E25 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  padding: 10px 16px !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+.DcBtnPrimary button:hover,
+.DcBtnPrimary button:active {
+  background-color: #34D399 !important;
+  color: #0A2E25 !important;
+}
+
+/* Ajuste de margen para listas embebidas dentro de un formulario Zoom */
+.DcEmbeddedList {
+  padding: 10px 0 0 0 !important;
+}
+/* Tarjeta blanca redondeada para formularios Zoom */
+.DcFormCard,
+.DcFormCard.WebGroup {
+  background-color: #FFFFFF !important;
+  border: 1px solid #D9E2DF !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px rgba(10, 46, 37, 0.08) !important;
+  padding: 12px 12px 4px 12px !important;
+  margin-bottom: 14px !important;
+  box-sizing: border-box !important;
+}
+
+.DcFormCard > .WebCon_Sizer,
+.DcFormCard .WebCon_Inner {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}

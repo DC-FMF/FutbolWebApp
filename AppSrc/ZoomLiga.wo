@@ -3,6 +3,7 @@
 
 Use cWebView.pkg
 Use cWebPanel.pkg
+Use cWebGroup.pkg
 Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebForm.pkg
@@ -15,15 +16,16 @@ Use cligaDataDictionary.dd
 
 Object oZoomLiga is a cWebView
     Set piColumnCount to 12
-    Set psCaption to "ZoomLiga"
+    Set psCaption to "Liga"
     Set peWebViewStyle to wvsDrilldown
     Set peViewType to vtZoom
     Set pbShowCaption to False
     Set Verify_Save_Msg to 0
     Set piMaxWidth to 1024
+    Set psCSSClass to "DcZoomView"
 
     Object oliga_DD is a cligaDataDictionary
-    End_Object
+    End_Object 
 
     // Data Dictionary hijo restringido automáticamente al registro activo de liga (Punto 3.2)
     Object oEquipo_DD is a cequipoDataDictionary
@@ -34,49 +36,59 @@ Object oZoomLiga is a cWebView
     Set Main_DD to oliga_DD
     Set Server  to oliga_DD
 
-   
     Object oWebMainPanel is a cWebPanel
         Set piColumnCount to 12
         WebSetResponsive piColumnCount rmMobile to 4
+        Set psCSSClass to "DcZoomPanel"
 
-        Object oligaNombre is a cWebForm
-            Entry_Item liga.Nombre
+        // Tarjeta blanca redondeada con los datos de la liga
+        Object oFormCard is a cWebGroup
             Set piColumnSpan to 12
             Set piColumnIndex to 0
-            Set peLabelPosition to lpTop
-            Set psLabel to "Nombre"
-        End_Object 
+            Set piColumnCount to 12
+            Set pbShowBorder to False
+            Set pbShowCaption to False
+            Set psCSSClass to "DcFormCard"
 
-        Object oligaPais is a cWebForm
-            Entry_Item liga.Pais
-            Set piColumnSpan to 8
-            Set piColumnIndex to 0
-            Set peLabelPosition to lpTop
-            Set psLabel to "Pais"
-        End_Object 
+            Object oligaNombre is a cWebForm
+                Entry_Item liga.Nombre
+                Set piColumnSpan to 12
+                Set piColumnIndex to 0
+                Set peLabelPosition to lpTop
+                Set psLabel to "Nombre"
+            End_Object 
 
-        Object oligaEquipos is a cWebForm
-            Entry_Item liga.Equipos
-            Set piColumnSpan to 2
-            Set piColumnIndex to 0
-            Set peLabelPosition to lpTop
-            Set psLabel to "Equipos"
-        End_Object 
+            Object oligaPais is a cWebForm
+                Entry_Item liga.Pais
+                Set piColumnSpan to 12
+                Set piColumnIndex to 0
+                Set peLabelPosition to lpTop
+                Set psLabel to "País"
+            End_Object 
 
-        Object oligaEquiposMax is a cWebForm
-            Entry_Item liga.EquiposMax
-            Set piColumnSpan to 2
-            Set piColumnIndex to 0
-            Set peLabelPosition to lpTop
-            Set psLabel to "EquiposMax"
-        End_Object 
+            Object oligaEquipos is a cWebForm
+                Entry_Item liga.Equipos
+                Set piColumnSpan to 6
+                Set piColumnIndex to 0
+                Set peLabelPosition to lpTop
+                Set psLabel to "Equipos"
+            End_Object 
+
+            Object oligaEquiposMax is a cWebForm
+                Entry_Item liga.EquiposMax
+                Set piColumnSpan to 6
+                Set piColumnIndex to 6
+                Set peLabelPosition to lpTop
+                Set psLabel to "Equipos Máx."
+            End_Object 
+        End_Object
         
         // Botón Ver Equipos de la liga (Punto 3.1)
         Object oVerEquiposBtn is a cWebButton
             Set psCaption to "Ver Equipos de la Liga"
             Set piColumnSpan to 12
             Set piColumnIndex to 0
-            Set psCSSClass to "AppBtn"
+            Set psCSSClass to "AppBtn DcBtnPrimary"
         
             WebRegisterPath ntNavigateForward oSelectEquipo
 
@@ -88,16 +100,17 @@ Object oZoomLiga is a cWebView
         // Listado directo de equipos de la liga debajo del botón (Punto 3.2)
         Object oEquiposLigaList is a cWebList
             Set Server to oEquipo_DD
-            //Set pbAutoFillFromFirst to True
             Set piColumnSpan to 12
             Set piColumnIndex to 0
+            Set psCSSClass to "MobileList DcList DcEmbeddedList"
             Set psCaption to "Equipos de la Liga"
             Set pbShowHeader to True
-            Set piHeight to 220
+            Set pbFillHeight to False
+            Set pbScroll to False
 
             Object oColEquipoNombre is a cWebColumn
                 Entry_Item equipo.Nombre
-                Set psCaption to "Equipo"
+                Set psCaption to "Equipos de la Liga"
                 Set piWidth to 300
             End_Object
         End_Object
@@ -179,6 +192,8 @@ Object oZoomLiga is a cWebView
     End_Procedure
 
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+        String sLiga
+
         Case Begin
             Case (NavigateData.eNavigateType = nfFromMain)
                 Case Break
@@ -192,6 +207,15 @@ Object oZoomLiga is a cWebView
             Case Else
 
         Case End
+
+        // Título contextual en la barra superior
+        If (HasRecord(oliga_DD)) Begin
+            Move (Trim(liga.Nombre)) to sLiga
+            WebSet psCaption of Self to ('Equipos de "' + sLiga + '"')
+        End
+        Else Begin
+            WebSet psCaption of Self to "Nueva Liga"
+        End
 
         Send SetActionButtons
 
