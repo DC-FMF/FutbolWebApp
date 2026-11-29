@@ -1,5 +1,5 @@
 Compiling Program: C:\DataFlex Projects\FutbolWebApp\AppSrc\WebApp.src
-Memory Available: 6136430592
+Memory Available: 6252498944
 1>Use AllWebAppClasses.pkg
 Using pre-compiled package ALLWEBAPPCLASSES.PKG
 Including file: AllWebAppClasses.x64.pkd    (C:\Program Files\DataFlex 25.0\Pkg\AllWebAppClasses.x64.pkd)
@@ -2712,6 +2712,8 @@ Including file: ZoomJugador.wo    (C:\DataFlex Projects\FutbolWebApp\AppSrc\Zoom
 38432>>>>>
 38432>>>>>Use cWebView.pkg
 38432>>>>>Use cWebPanel.pkg
+38432>>>>>Use cWebGroup.pkg
+38432>>>>>Use cWebHtmlBox.pkg
 38432>>>>>Use cWebMenuGroup.pkg
 38432>>>>>Use cWebMenuItem.pkg
 38432>>>>>Use cWebForm.pkg
@@ -2749,751 +2751,772 @@ Including file: cjugadorDataDictionary.dd    (C:\DataFlex Projects\FutbolWebApp\
 38452>>>>>
 38452>>>>>Object oZoomJugador is a cWebView
 38454>>>>>    Set piColumnCount to 12
-38455>>>>>    Set psCaption to "ZoomJugador"
+38455>>>>>    Set psCaption to "Jugador"
 38456>>>>>    Set peWebViewStyle to wvsDrilldown
 38457>>>>>    Set peViewType to vtZoom
 38458>>>>>    Set pbShowCaption to False
 38459>>>>>    Set Verify_Save_Msg to 0
 38460>>>>>    Set piMaxWidth to 1024
-38461>>>>>
-38461>>>>>    Object oliga_DD is a cligaDataDictionary
-38463>>>>>    End_Object 
-38464>>>>>
-38464>>>>>    Object oequipo_DD is a cequipoDataDictionary
-38466>>>>>        Set DDO_Server To oliga_DD
-38467>>>>>    End_Object 
-38468>>>>>
-38468>>>>>    Object ojugador_DD is a cjugadorDataDictionary
-38470>>>>>        Set DDO_Server To oequipo_DD
-38471>>>>>    End_Object 
-38472>>>>>
-38472>>>>>    Set Main_DD To ojugador_DD
-38473>>>>>    Set Server  To ojugador_DD
-38474>>>>>
-38474>>>>>
-38474>>>>>    Object oWebMainPanel is a cWebPanel
-38476>>>>>        Set piColumnCount to 12
-38477>>>>>        WebSetResponsive piColumnCount rmMobile to 4
-38478>>>>>
-38478>>>>>        Object ojugadorNombre is a cWebForm
-38480>>>>>            Entry_Item jugador.Nombre
-38481>>>>>            Set piColumnSpan to 10
-38482>>>>>            Set piColumnIndex to 0
-38483>>>>>            Set peLabelPosition to lpTop
-38484>>>>>            Set psLabel to "Nombre"
-38485>>>>>        End_Object 
-38486>>>>>
-38486>>>>>        Object ojugadorApellido is a cWebForm
-38488>>>>>            Entry_Item jugador.Apellido
-38489>>>>>            Set piColumnSpan to 10
-38490>>>>>            Set piColumnIndex to 0
-38491>>>>>            Set peLabelPosition to lpTop
-38492>>>>>            Set psLabel to "Apellido"
-38493>>>>>        End_Object 
-38494>>>>>
-38494>>>>>        Object ojugadorNacionalidad is a cWebForm
-38496>>>>>            Entry_Item jugador.Nacionalidad
-38497>>>>>            Set piColumnSpan to 8
-38498>>>>>            Set piColumnIndex to 0
-38499>>>>>            Set peLabelPosition to lpTop
-38500>>>>>            Set psLabel to "Nacionalidad"
-38501>>>>>        End_Object 
-38502>>>>>
-38502>>>>>Object oequipoNombre is a cWebForm
-38504>>>>>            Entry_Item equipo.Nombre
-38505>>>>>            Set piColumnSpan to 12
-38506>>>>>            Set piColumnIndex to 0
-38507>>>>>            Set peLabelPosition to lpTop
-38508>>>>>            Set psLabel to "Nombre"
-38509>>>>>            Set pbPromptButton to True
-38510>>>>>
-38510>>>>>// ToDo: Fill in the from-child parent Select view object name for navigate forward
-38510>>>>>//            WebRegisterPath ntNavigateForward oSelectView
-38510>>>>>
-38510>>>>>            Procedure OnPrompt
-38513>>>>>                Send NavigatePath
-38514>>>>>            End_Procedure
-38515>>>>>        End_Object
-38516>>>>>
-38516>>>>>        // Botón para navegar desde ZoomJugador a SelectPosicion (Punto 4 - nfUndefined)
-38516>>>>>        Object oVerPosicionesBtn is a cWebButton
-38518>>>>>            Set psCaption to "Ver Posiciones"
-38519>>>>>            Set piColumnSpan to 12
-38520>>>>>            Set piColumnIndex to 0
-38521>>>>>            Set psCSSClass to "AppBtn"
-38522>>>>>
-38522>>>>>            WebRegisterPath ntNavigateForward oSelectPosicion
-38528>>>>>
-38528>>>>>            Procedure OnClick
-38531>>>>>                Send NavigateForward of oSelectPosicion Self
-38532>>>>>            End_Procedure
+38461>>>>>    Set psCSSClass to "DcZoomView"
+38462>>>>>
+38462>>>>>    Object oliga_DD is a cligaDataDictionary
+38464>>>>>    End_Object 
+38465>>>>>
+38465>>>>>    Object oequipo_DD is a cequipoDataDictionary
+38467>>>>>        Set DDO_Server to oliga_DD
+38468>>>>>    End_Object 
+38469>>>>>
+38469>>>>>    Object ojugador_DD is a cjugadorDataDictionary
+38471>>>>>        Set DDO_Server to oequipo_DD
+38472>>>>>    End_Object 
+38473>>>>>
+38473>>>>>    Set Main_DD to ojugador_DD
+38474>>>>>    Set Server  to ojugador_DD
+38475>>>>>
+38475>>>>>
+38475>>>>>    Object oWebMainPanel is a cWebPanel
+38477>>>>>        Set piColumnCount to 12
+38478>>>>>        WebSetResponsive piColumnCount rmMobile to 4
+38479>>>>>        Set psCSSClass to "DcZoomPanel"
+38480>>>>>
+38480>>>>>        // Tarjeta blanca redondeada con foto (placeholder) y datos del jugador
+38480>>>>>        Object oFormCard is a cWebGroup
+38482>>>>>            Set piColumnSpan to 12
+38483>>>>>            Set piColumnIndex to 0
+38484>>>>>            Set piColumnCount to 12
+38485>>>>>            Set pbShowBorder to False
+38486>>>>>            Set pbShowCaption to False
+38487>>>>>            Set psCSSClass to "DcFormCard"
+38488>>>>>
+38488>>>>>            // Hueco reservado para la futura foto del jugador (sin tocar BD ni DDOs)
+38488>>>>>            Object oFotoPlaceholder is a cWebHtmlBox
+38490>>>>>                Set piColumnSpan to 12
+38491>>>>>                Set piColumnIndex to 0
+38492>>>>>                Set psCSSClass to "DcMediaPlaceholder"
+38493>>>>>                Set psHtml to '<div class="DcMediaBox"><div class="DcMediaCircle">👤</div><div class="DcMediaHint">Foto del jugador (próximamente)</div></div>'
+38494>>>>>            End_Object
+38495>>>>>
+38495>>>>>            Object ojugadorNombre is a cWebForm
+38497>>>>>                Entry_Item jugador.Nombre
+38498>>>>>                Set piColumnSpan to 12
+38499>>>>>                Set piColumnIndex to 0
+38500>>>>>                Set peLabelPosition to lpTop
+38501>>>>>                Set psLabel to "Nombre"
+38502>>>>>            End_Object 
+38503>>>>>
+38503>>>>>            Object ojugadorApellido is a cWebForm
+38505>>>>>                Entry_Item jugador.Apellido
+38506>>>>>                Set piColumnSpan to 12
+38507>>>>>                Set piColumnIndex to 0
+38508>>>>>                Set peLabelPosition to lpTop
+38509>>>>>                Set psLabel to "Apellido"
+38510>>>>>            End_Object 
+38511>>>>>
+38511>>>>>            Object ojugadorNacionalidad is a cWebForm
+38513>>>>>                Entry_Item jugador.Nacionalidad
+38514>>>>>                Set piColumnSpan to 12
+38515>>>>>                Set piColumnIndex to 0
+38516>>>>>                Set peLabelPosition to lpTop
+38517>>>>>                Set psLabel to "Nacionalidad"
+38518>>>>>            End_Object 
+38519>>>>>
+38519>>>>>            Object oequipoNombre is a cWebForm
+38521>>>>>                Entry_Item equipo.Nombre
+38522>>>>>                Set piColumnSpan to 12
+38523>>>>>                Set piColumnIndex to 0
+38524>>>>>                Set peLabelPosition to lpTop
+38525>>>>>                Set psLabel to "Equipo"
+38526>>>>>                Set pbPromptButton to False
+38527>>>>>
+38527>>>>>// ToDo: Fill in the from-child parent Select view object name for navigate forward
+38527>>>>>//            WebRegisterPath ntNavigateForward oSelectView
+38527>>>>>
+38527>>>>>                Procedure OnPrompt
+38530>>>>>                    Send NavigatePath
+38531>>>>>                End_Procedure
+38532>>>>>            End_Object
 38533>>>>>        End_Object
-38534>>>>>    End_Object
-38535>>>>>    
-38535>>>>>    Object oActionGroup is a cWebMenuGroup
-38537>>>>>
-38537>>>>>        Object oSaveBtn is a cWebMenuItem
-38539>>>>>            Set psCSSClass to "WebSaveMenuItem"
-38540>>>>>            Set psCaption to "Save"
-38541>>>>>
-38541>>>>>            Procedure OnClick
-38544>>>>>                Send Request_Save
-38545>>>>>            End_Procedure
+38534>>>>>
+38534>>>>>        // Botón para navegar desde ZoomJugador a SelectPosicion (Punto 4 - nfUndefined)
+38534>>>>>        Object oVerPosicionesBtn is a cWebButton
+38536>>>>>            Set psCaption to "Ver Posiciones"
+38537>>>>>            Set piColumnSpan to 12
+38538>>>>>            Set piColumnIndex to 0
+38539>>>>>            Set psCSSClass to "AppBtn DcBtnPrimary"
+38540>>>>>
+38540>>>>>            WebRegisterPath ntNavigateForward oSelectPosicion
 38546>>>>>
-38546>>>>>        End_Object 
-38547>>>>>
-38547>>>>>        Object oEditBtn is a cWebMenuItem
-38549>>>>>            Set psCSSClass to "WebEditMenuItem"
-38550>>>>>            Set psCaption to "Edit"
-38551>>>>>            Procedure OnClick
-38554>>>>>                Send ChangeEditMode True
-38555>>>>>                Send SetActionButtons
-38556>>>>>            End_Procedure
-38557>>>>>
-38557>>>>>        End_Object 
-38558>>>>>
-38558>>>>>        Object oDeleteBtn is a cWebMenuItem
-38560>>>>>            Set psCSSClass to "WebDeleteMenuItem"
-38561>>>>>            Set psCaption to "Delete"
-38562>>>>>            Set peActionDisplay to adMenu
-38563>>>>>
-38563>>>>>            Procedure OnClick
-38566>>>>>                Send Request_Delete
-38567>>>>>            End_Procedure
-38568>>>>>
-38568>>>>>        End_Object 
-38569>>>>>
-38569>>>>>        Object oCancelChangesBtn is a cWebMenuItem
-38571>>>>>            Set psCSSClass to "WebIcon_Refresh"
-38572>>>>>            Set psCaption to "Clear Changes"
-38573>>>>>            Set peActionDisplay to adMenu
-38574>>>>>            Procedure OnClick
-38577>>>>>                Send RefreshRecord
-38578>>>>>            End_Procedure
-38579>>>>>
-38579>>>>>        End_Object 
-38580>>>>>    End_Object 
+38546>>>>>            Procedure OnClick
+38549>>>>>                Send NavigateForward of oSelectPosicion Self
+38550>>>>>            End_Procedure
+38551>>>>>        End_Object
+38552>>>>>    End_Object
+38553>>>>>    
+38553>>>>>    Object oActionGroup is a cWebMenuGroup
+38555>>>>>
+38555>>>>>        Object oSaveBtn is a cWebMenuItem
+38557>>>>>            Set psCSSClass to "WebSaveMenuItem"
+38558>>>>>            Set psCaption to "Save"
+38559>>>>>
+38559>>>>>            Procedure OnClick
+38562>>>>>                Send Request_Save
+38563>>>>>            End_Procedure
+38564>>>>>
+38564>>>>>        End_Object 
+38565>>>>>
+38565>>>>>        Object oEditBtn is a cWebMenuItem
+38567>>>>>            Set psCSSClass to "WebEditMenuItem"
+38568>>>>>            Set psCaption to "Edit"
+38569>>>>>            Procedure OnClick
+38572>>>>>                Send ChangeEditMode True
+38573>>>>>                Send SetActionButtons
+38574>>>>>            End_Procedure
+38575>>>>>
+38575>>>>>        End_Object 
+38576>>>>>
+38576>>>>>        Object oDeleteBtn is a cWebMenuItem
+38578>>>>>            Set psCSSClass to "WebDeleteMenuItem"
+38579>>>>>            Set psCaption to "Delete"
+38580>>>>>            Set peActionDisplay to adMenu
 38581>>>>>
-38581>>>>>    Procedure SetActionButtons
-38584>>>>>        tWebNavigateData NavigateData
-38584>>>>>        tWebNavigateData NavigateData
-38584>>>>>        Boolean bHasRecord
-38584>>>>>        Handle hoDD
-38584>>>>>
-38584>>>>>        Get Server to hoDD
-38585>>>>>        Get GetNavigateData to NavigateData
-38586>>>>>        Get HasRecord of hoDD to bHasRecord
+38581>>>>>            Procedure OnClick
+38584>>>>>                Send Request_Delete
+38585>>>>>            End_Procedure
+38586>>>>>
+38586>>>>>        End_Object 
 38587>>>>>
-38587>>>>>        // let's hide all buttons and then Show the ones we want
-38587>>>>>        WebSet pbRender of oEditBtn to False
-38588>>>>>        WebSet pbRender of oSaveBtn to False
-38589>>>>>        WebSet pbRender of oCancelChangesBtn to False
-38590>>>>>        WebSet pbRender of oDeleteBtn to False
-38591>>>>>
-38591>>>>>        If (NavigateData.bReadOnly) Begin
-38593>>>>>            WebSet pbRender of oEditBtn to True
-38594>>>>>        End
-38594>>>>>>
-38594>>>>>        Else Begin
-38595>>>>>            WebSet pbRender of oSaveBtn to True
-38596>>>>>            WebSet pbRender of oCancelChangesBtn to True
-38597>>>>>            WebSet pbRender of oDeleteBtn to bHasRecord
-38598>>>>>        End
-38598>>>>>>
-38598>>>>>    End_Procedure
+38587>>>>>        Object oCancelChangesBtn is a cWebMenuItem
+38589>>>>>            Set psCSSClass to "WebIcon_Refresh"
+38590>>>>>            Set psCaption to "Clear Changes"
+38591>>>>>            Set peActionDisplay to adMenu
+38592>>>>>            Procedure OnClick
+38595>>>>>                Send RefreshRecord
+38596>>>>>            End_Procedure
+38597>>>>>
+38597>>>>>        End_Object 
+38598>>>>>    End_Object 
 38599>>>>>
-38599>>>>>    Procedure OnViewSaved Handle hoServer Boolean bChanged
-38602>>>>>        // Close after save
-38602>>>>>        Send NavigateClose Self
-38603>>>>>    End_Procedure
-38604>>>>>
-38604>>>>>    // this will close the view after a delete
-38604>>>>>    Procedure OnViewDeleted Handle hoDDO
-38607>>>>>        Send NavigateClose Self
-38608>>>>>    End_Procedure
+38599>>>>>    Procedure SetActionButtons
+38602>>>>>        tWebNavigateData NavigateData
+38602>>>>>        tWebNavigateData NavigateData
+38602>>>>>        Boolean bHasRecord
+38602>>>>>        Handle hoDD
+38602>>>>>
+38602>>>>>        Get Server to hoDD
+38603>>>>>        Get GetNavigateData to NavigateData
+38604>>>>>        Get HasRecord of hoDD to bHasRecord
+38605>>>>>
+38605>>>>>        // let's hide all buttons and then Show the ones we want
+38605>>>>>        WebSet pbRender of oEditBtn to False
+38606>>>>>        WebSet pbRender of oSaveBtn to False
+38607>>>>>        WebSet pbRender of oCancelChangesBtn to False
+38608>>>>>        WebSet pbRender of oDeleteBtn to False
 38609>>>>>
-38609>>>>>    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
-38612>>>>>        Case Begin
-38612>>>>>            Case (NavigateData.eNavigateType = nfFromMain)
-38614>>>>>                // If from main, this is a propbably a main file Select to Zoom.
-38614>>>>>                Case Break
-38615>>>>>
-38615>>>>>            Case (NavigateData.eNavigateType = nfFromParent)
-38618>>>>>                // If from parent, this is a constrained drill down.
-38618>>>>>                Case Break
-38619>>>>>
-38619>>>>>            Case (NavigateData.eNavigateType = nfFromChild)
-38622>>>>>                // If from child, this is a probably a parent Zoom from a Zoom.
-38622>>>>>                Case Break
-38623>>>>>
-38623>>>>>            Case Else // must be nfUndefined
-38623>>>>>
-38623>>>>>        Case End
-38623>>>>>
-38623>>>>>        Send SetActionButtons
-38624>>>>>
-38624>>>>>    End_Procedure
-38625>>>>>
-38625>>>>>End_Object 
-38626>>>
-38626>>>Use cligaDataDictionary.dd
-38626>>>Use cequipoDataDictionary.dd
-38626>>>Use cjugadorDataDictionary.dd
-38626>>>
-38626>>>Object oSelectJugador is a cWebView
-38628>>>    Set psCaption to "SelectJugador"
-38629>>>    Set peWebViewStyle to wvsDrilldown
-38630>>>    Set peViewType to vtSelect
-38631>>>    Set piColumnCount to 12
-38632>>>    Set pbShowCaption to False
-38633>>>    Set piMaxWidth to 1024
-38634>>>
-38634>>>    Object oliga_DD is a cligaDataDictionary
-38636>>>    End_Object 
-38637>>>
-38637>>>    Object oequipo_DD is a cequipoDataDictionary
-38639>>>        Set DDO_Server To oliga_DD
-38640>>>    End_Object 
-38641>>>
-38641>>>    Object ojugador_DD is a cjugadorDataDictionary
-38643>>>        Set DDO_Server To oequipo_DD
-38644>>>    End_Object 
-38645>>>
-38645>>>    Set Main_DD To ojugador_DD
-38646>>>    Set Server  To ojugador_DD
-38647>>>
-38647>>>
-38647>>>    Object oList is a cWebList
-38649>>>        Set piColumnSpan to 0
-38650>>>        Set psCSSClass to "MobileList"
-38651>>>        Set pbServerOnRowClick to True
-38652>>>        Set pbFillHeight to True
-38653>>>        Set pbShowHeader to False
-38654>>>        Set piSortColumn to 0
+38609>>>>>        If (NavigateData.bReadOnly) Begin
+38611>>>>>            WebSet pbRender of oEditBtn to True
+38612>>>>>        End
+38612>>>>>>
+38612>>>>>        Else Begin
+38613>>>>>            WebSet pbRender of oSaveBtn to True
+38614>>>>>            WebSet pbRender of oCancelChangesBtn to True
+38615>>>>>            WebSet pbRender of oDeleteBtn to bHasRecord
+38616>>>>>        End
+38616>>>>>>
+38616>>>>>    End_Procedure
+38617>>>>>
+38617>>>>>    Procedure OnViewSaved Handle hoServer Boolean bChanged
+38620>>>>>        // Close after save
+38620>>>>>        Send NavigateClose Self
+38621>>>>>    End_Procedure
+38622>>>>>
+38622>>>>>    // this will close the view after a delete
+38622>>>>>    Procedure OnViewDeleted Handle hoDDO
+38625>>>>>        Send NavigateClose Self
+38626>>>>>    End_Procedure
+38627>>>>>
+38627>>>>>    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+38630>>>>>        Case Begin
+38630>>>>>            Case (NavigateData.eNavigateType = nfFromMain)
+38632>>>>>                // If from main, this is a propbably a main file Select to Zoom.
+38632>>>>>                Case Break
+38633>>>>>
+38633>>>>>            Case (NavigateData.eNavigateType = nfFromParent)
+38636>>>>>                // If from parent, this is a constrained drill down.
+38636>>>>>                Case Break
+38637>>>>>
+38637>>>>>            Case (NavigateData.eNavigateType = nfFromChild)
+38640>>>>>                // If from child, this is a probably a parent Zoom from a Zoom.
+38640>>>>>                Case Break
+38641>>>>>
+38641>>>>>            Case Else // must be nfUndefined
+38641>>>>>
+38641>>>>>        Case End
+38641>>>>>
+38641>>>>>        Send SetActionButtons
+38642>>>>>
+38642>>>>>    End_Procedure
+38643>>>>>
+38643>>>>>End_Object
+38644>>>
+38644>>>Use cligaDataDictionary.dd
+38644>>>Use cequipoDataDictionary.dd
+38644>>>Use cjugadorDataDictionary.dd
+38644>>>
+38644>>>Object oSelectJugador is a cWebView
+38646>>>    Set psCaption to "Jugadores"
+38647>>>    Set peWebViewStyle to wvsDrilldown
+38648>>>    Set peViewType to vtSelect
+38649>>>    Set piColumnCount to 12
+38650>>>    Set pbShowCaption to False
+38651>>>    Set piMaxWidth to 1024
+38652>>>
+38652>>>    Object oliga_DD is a cligaDataDictionary
+38654>>>    End_Object 
 38655>>>
-38655>>>        Object ojugadorNombre is a cWebColumn
-38657>>>            Entry_Item jugador.Nombre
-38658>>>            Set psCaption to "jugador.Nombre"
-38659>>>            Set piWidth to 600
-38660>>>        End_Object 
-38661>>>
-38661>>>        Object ojugadorApellido is a cWebColumn
-38663>>>            Entry_Item jugador.Apellido
-38664>>>            Set psCaption to "jugador.Apellido"
-38665>>>            Set piWidth to 600
-38666>>>        End_Object 
-38667>>>
-38667>>>        Object oequipoNombre is a cWebColumn
-38669>>>            Entry_Item equipo.Nombre
-38670>>>            Set psCaption to "equipo.Nombre"
-38671>>>            Set piWidth to 1201
-38672>>>        End_Object 
-38673>>>
-38673>>>        Object oDetailButton is a cWebColumnButton
-38675>>>            Set psCaption to "btn"
-38676>>>            Set piWidth to 45
-38677>>>            Set pbFixedWidth to True
-38678>>>            Set pbResizable to False
-38679>>>            Set piListRowSpan to 1
-38680>>>            Set psBtnCssClass to "WebButtonIcon WebIcon_Info"
-38681>>>            Set peAlign to alignRight
-38682>>>
-38682>>>            WebRegisterPath ntNavigateForward oZoomJugador
-38688>>>
-38688>>>            Procedure OnClick
-38691>>>                Send NavigatePath
-38692>>>            End_Procedure
-38693>>>
-38693>>>        End_Object 
-38694>>>
-38694>>>        WebRegisterPath ntNavigateForward oZoomJugador
-38700>>>
-38700>>>        Procedure OnRowClick String sRowId
-38703>>>            tWebNavigateData NavigateData
-38703>>>            tWebNavigateData NavigateData
-38703>>>            Get GetNavigateData to NavigateData
-38704>>>
-38704>>>            Case Begin
-38704>>>                Case (NavigateData.eNavigateType = nfFromParent)
-38706>>>                    Send NavigateForward of oZoomJugador Self
-38707>>>                    Case Break
-38708>>>
-38708>>>                Case (NavigateData.eNavigateType = nfFromChild)
-38711>>>                    Send NavigateClose Self
-38712>>>                    Case Break
+38655>>>    Object oequipo_DD is a cequipoDataDictionary
+38657>>>        Set DDO_Server to oliga_DD
+38658>>>    End_Object 
+38659>>>
+38659>>>    Object ojugador_DD is a cjugadorDataDictionary
+38661>>>        Set DDO_Server to oequipo_DD
+38662>>>    End_Object 
+38663>>>
+38663>>>    Set Main_DD to ojugador_DD
+38664>>>    Set Server  to ojugador_DD
+38665>>>
+38665>>>
+38665>>>    Object oList is a cWebList
+38667>>>        Set piColumnSpan to 0
+38668>>>        Set psCSSClass to "MobileList DcList"
+38669>>>        Set pbServerOnRowClick to True
+38670>>>        Set pbFillHeight to False
+38671>>>        Set pbScroll to False
+38672>>>        Set pbShowHeader to True
+38673>>>        Set piSortColumn to 0
+38674>>>
+38674>>>        Object ojugadorNombre is a cWebColumn
+38676>>>            Entry_Item jugador.Nombre
+38677>>>            Set psCaption to "Nombre"
+38678>>>            Set piWidth to 320
+38679>>>        End_Object 
+38680>>>
+38680>>>        Object ojugadorApellido is a cWebColumn
+38682>>>            Entry_Item jugador.Apellido
+38683>>>            Set psCaption to "Apellido"
+38684>>>            Set piWidth to 340
+38685>>>        End_Object 
+38686>>>
+38686>>>        Object oequipoNombre is a cWebColumn
+38688>>>            Entry_Item equipo.Nombre
+38689>>>            Set psCaption to "Equipo"
+38690>>>            Set piWidth to 340
+38691>>>        End_Object 
+38692>>>
+38692>>>        Object oDetailButton is a cWebColumnButton
+38694>>>            Set psCaption to "btn"
+38695>>>            Set piWidth to 45
+38696>>>            Set pbFixedWidth to True
+38697>>>            Set pbResizable to False
+38698>>>            Set piListRowSpan to 1
+38699>>>            Set psBtnCssClass to "WebButtonIcon WebIcon_Info"
+38700>>>            Set peAlign to alignRight
+38701>>>
+38701>>>            WebRegisterPath ntNavigateForward oZoomJugador
+38707>>>
+38707>>>            Procedure OnClick
+38710>>>                Send NavigatePath
+38711>>>            End_Procedure
+38712>>>
+38712>>>        End_Object 
 38713>>>
-38713>>>                Case (NavigateData.eNavigateType = nfFromMain)
-38716>>>                    Send NavigateClose Self
-38717>>>                    Case Break
-38718>>>
-38718>>>                Case Else // must be nfUndefined
-38718>>>                    Send NavigateForward of oZoomJugador Self
+38713>>>        WebRegisterPath ntNavigateForward oZoomJugador
 38719>>>
-38719>>>            Case End
-38719>>>        End_Procedure
-38720>>>
-38720>>>    End_Object 
-38721>>>
-38721>>>    Object oActionGroup is a cWebMenuGroup
+38719>>>        Procedure OnRowClick String sRowId
+38722>>>            tWebNavigateData NavigateData
+38722>>>            tWebNavigateData NavigateData
+38722>>>            Get GetNavigateData to NavigateData
 38723>>>
-38723>>>        Object oSearch is a cWebMenuItem
-38725>>>            Set psCSSClass to "WebPromptMenuItem"
-38726>>>            Set psCaption to "Search"
+38723>>>            Case Begin
+38723>>>                Case (NavigateData.eNavigateType = nfFromParent)
+38725>>>                    Send NavigateForward of oZoomJugador Self
+38726>>>                    Case Break
 38727>>>
-38727>>>            Procedure OnClick
-38730>>>                Send Search of oList
-38731>>>            End_Procedure
+38727>>>                Case (NavigateData.eNavigateType = nfFromChild)
+38730>>>                    Send NavigateClose Self
+38731>>>                    Case Break
 38732>>>
-38732>>>        End_Object 
-38733>>>
-38733>>>        Object oNewButton is a cWebMenuItem
-38735>>>            Set psCSSClass to "WebClearMenuItem"
-38736>>>            Set psCaption to "New"
+38732>>>                Case (NavigateData.eNavigateType = nfFromMain)
+38735>>>                    Send NavigateClose Self
+38736>>>                    Case Break
 38737>>>
-38737>>>            WebRegisterPath ntNavigateForward oZoomJugador
-38743>>>
-38743>>>            Procedure OnClick
-38746>>>                Send NavigatePath
-38747>>>            End_Procedure
-38748>>>
-38748>>>            Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
-38751>>>                Move True to NavigateData.bNewRecord
-38752>>>            End_Procedure
-38753>>>
-38753>>>        End_Object 
-38754>>>    End_Object 
-38755>>>
-38755>>>    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
-38758>>>        WebSet pbRender of oNewButton to True
-38759>>>        WebSet pbRender of oDetailButton to True
-38760>>>
-38760>>>        Case Begin
-38760>>>            Case (NavigateData.eNavigateType = nfFromParent)
-38762>>>                // If from parent, this is a constrained drill down
-38762>>>                // If Row select does main-zoom we don't need this
-38762>>>                WebSet pbRender of oDetailButton to False
-38763>>>                Case Break
-38764>>>
-38764>>>            Case (NavigateData.eNavigateType = nfFromChild)
-38767>>>                // If from child, this is a probably a parent lookup from a Zoom
-38767>>>                Case Break
-38768>>>
-38768>>>            Case (NavigateData.eNavigateType = nfFromMain)
-38771>>>                // If from main, this is a probably a main-file lookup from a Zoom
-38771>>>                WebSet pbRender of oDetailButton to False
-38772>>>                Case Break
-38773>>>
-38773>>>            Case Else // must be nfUndefined
-38773>>>                // This may be the start of a drilldown query or this may be used for some kind of custom query.
-38773>>>                // If Row select does main-zoom we don't need this
-38773>>>                WebSet pbRender of oDetailButton to False
+38737>>>                Case Else // must be nfUndefined
+38737>>>                    Send NavigateForward of oZoomJugador Self
+38738>>>
+38738>>>            Case End
+38738>>>        End_Procedure
+38739>>>
+38739>>>    End_Object 
+38740>>>
+38740>>>    Object oActionGroup is a cWebMenuGroup
+38742>>>
+38742>>>        Object oSearch is a cWebMenuItem
+38744>>>            Set psCSSClass to "WebPromptMenuItem"
+38745>>>            Set psCaption to "Search"
+38746>>>
+38746>>>            Procedure OnClick
+38749>>>                Send Search of oList
+38750>>>            End_Procedure
+38751>>>
+38751>>>        End_Object 
+38752>>>
+38752>>>        Object oNewButton is a cWebMenuItem
+38754>>>            Set psCSSClass to "WebClearMenuItem"
+38755>>>            Set psCaption to "New"
+38756>>>
+38756>>>            WebRegisterPath ntNavigateForward oZoomJugador
+38762>>>
+38762>>>            Procedure OnClick
+38765>>>                Send NavigatePath
+38766>>>            End_Procedure
+38767>>>
+38767>>>            Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
+38770>>>                Move True to NavigateData.bNewRecord
+38771>>>            End_Procedure
+38772>>>
+38772>>>        End_Object 
+38773>>>    End_Object 
 38774>>>
-38774>>>        Case End
-38774>>>
-38774>>>    End_Procedure
-38775>>>
-38775>>>
-38775>>>End_Object 
-38776>    Use ZoomJugador.wo
-38776>    Use SelectEntrenador.wo
+38774>>>    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+38777>>>        WebSet pbRender of oNewButton to True
+38778>>>        WebSet pbRender of oDetailButton to True
+38779>>>
+38779>>>        Case Begin
+38779>>>            Case (NavigateData.eNavigateType = nfFromParent)
+38781>>>                // If from parent, this is a constrained drill down
+38781>>>                // If Row select does main-zoom we don't need this
+38781>>>                WebSet pbRender of oDetailButton to False
+38782>>>                Case Break
+38783>>>
+38783>>>            Case (NavigateData.eNavigateType = nfFromChild)
+38786>>>                // If from child, this is a probably a parent lookup from a Zoom
+38786>>>                Case Break
+38787>>>
+38787>>>            Case (NavigateData.eNavigateType = nfFromMain)
+38790>>>                // If from main, this is a probably a main-file lookup from a Zoom
+38790>>>                WebSet pbRender of oDetailButton to False
+38791>>>                Case Break
+38792>>>
+38792>>>            Case Else // must be nfUndefined
+38792>>>                // This may be the start of a drilldown query or this may be used for some kind of custom query.
+38792>>>                // If Row select does main-zoom we don't need this
+38792>>>                WebSet pbRender of oDetailButton to False
+38793>>>
+38793>>>        Case End
+38793>>>
+38793>>>    End_Procedure
+38794>>>
+38794>>>
+38794>>>End_Object
+38795>    Use ZoomJugador.wo
+38795>    Use SelectEntrenador.wo
 Including file: SelectEntrenador.wo    (C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectEntrenador.wo)
-38776>>>// C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectEntrenador.wo
-38776>>>// SelectEntrenador
-38776>>>//
-38776>>>
-38776>>>Use cWebView.pkg
-38776>>>Use cWebList.pkg
-38776>>>Use cWebMenuGroup.pkg
-38776>>>Use cWebMenuItem.pkg
-38776>>>Use cWebColumnButton.pkg
-38776>>>Use cWebColumn.pkg
-38776>>>Use ZoomEntrenador.wo
+38795>>>// C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectEntrenador.wo
+38795>>>// SelectEntrenador
+38795>>>//
+38795>>>
+38795>>>Use cWebView.pkg
+38795>>>Use cWebList.pkg
+38795>>>Use cWebMenuGroup.pkg
+38795>>>Use cWebMenuItem.pkg
+38795>>>Use cWebColumnButton.pkg
+38795>>>Use cWebColumn.pkg
+38795>>>Use ZoomEntrenador.wo
 Including file: ZoomEntrenador.wo    (C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomEntrenador.wo)
-38776>>>>>// C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomEntrenador.wo
-38776>>>>>// ZoomEntrenador
-38776>>>>>//
-38776>>>>>
-38776>>>>>Use cWebView.pkg
-38776>>>>>Use cWebPanel.pkg
-38776>>>>>Use cWebMenuGroup.pkg
-38776>>>>>Use cWebMenuItem.pkg
-38776>>>>>Use cWebForm.pkg
-38776>>>>>
-38776>>>>>Use cligaDataDictionary.dd
-38776>>>>>Use cequipoDataDictionary.dd
-38776>>>>>Use centrenadorDataDictionary.dd
+38795>>>>>// C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomEntrenador.wo
+38795>>>>>// ZoomEntrenador
+38795>>>>>//
+38795>>>>>
+38795>>>>>Use cWebView.pkg
+38795>>>>>Use cWebPanel.pkg
+38795>>>>>Use cWebMenuGroup.pkg
+38795>>>>>Use cWebMenuItem.pkg
+38795>>>>>Use cWebForm.pkg
+38795>>>>>
+38795>>>>>Use cligaDataDictionary.dd
+38795>>>>>Use cequipoDataDictionary.dd
+38795>>>>>Use centrenadorDataDictionary.dd
 Including file: centrenadorDataDictionary.dd    (C:\DataFlex Projects\FutbolWebApp\DDSrc\centrenadorDataDictionary.dd)
-38776>>>>>>>Use DataDict.pkg
-38776>>>>>>>
-38776>>>>>>>Open entrenador
-38778>>>>>>>Open equipo
-38780>>>>>>>
-38780>>>>>>>Class centrenadorDataDictionary is a DataDictionary
-38781>>>>>>>    
-38781>>>>>>>    Procedure Construct_Object
-38783>>>>>>>        Forward Send Construct_Object
-38785>>>>>>>        Set Main_File to entrenador.File_Number
-38786>>>>>>>
-38786>>>>>>>        Set Add_Server_File to equipo.File_Number
-38787>>>>>>>
-38787>>>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
-38788>>>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
-38789>>>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
-38790>>>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
-38791>>>>>>>
-38791>>>>>>>    End_Procedure
-38792>>>>>>>
-38792>>>>>>>End_Class
-38793>>>>>
-38793>>>>>Object oZoomEntrenador is a cWebView
-38795>>>>>    Set piColumnCount to 12
-38796>>>>>    Set psCaption to "ZoomEntrenador"
-38797>>>>>    Set peWebViewStyle to wvsDrilldown
-38798>>>>>    Set peViewType to vtZoom
-38799>>>>>    Set pbShowCaption to False
-38800>>>>>    Set Verify_Save_Msg to 0
-38801>>>>>    Set piMaxWidth to 1024
-38802>>>>>
-38802>>>>>    Object oliga_DD is a cligaDataDictionary
-38804>>>>>    End_Object 
-38805>>>>>
-38805>>>>>    Object oequipo_DD is a cequipoDataDictionary
-38807>>>>>        Set DDO_Server To oliga_DD
-38808>>>>>    End_Object 
-38809>>>>>
-38809>>>>>    Object oentrenador_DD is a centrenadorDataDictionary
-38811>>>>>        Set DDO_Server To oequipo_DD
-38812>>>>>    End_Object 
-38813>>>>>
-38813>>>>>    Set Main_DD To oentrenador_DD
-38814>>>>>    Set Server  To oentrenador_DD
-38815>>>>>
-38815>>>>>
-38815>>>>>    Object oWebMainPanel is a cWebPanel
-38817>>>>>        Set piColumnCount to 12
-38818>>>>>        WebSetResponsive piColumnCount rmMobile to 4
-38819>>>>>
-38819>>>>>        Object oentrenadorNombre is a cWebForm
-38821>>>>>            Entry_Item entrenador.Nombre
-38822>>>>>            Set piColumnSpan to 10
-38823>>>>>            Set piColumnIndex to 0
-38824>>>>>            Set peLabelPosition to lpTop
-38825>>>>>            Set psLabel to "Nombre"
-38826>>>>>        End_Object 
-38827>>>>>
-38827>>>>>        Object oentrenadorApellido is a cWebForm
-38829>>>>>            Entry_Item entrenador.Apellido
-38830>>>>>            Set piColumnSpan to 10
-38831>>>>>            Set piColumnIndex to 0
-38832>>>>>            Set peLabelPosition to lpTop
-38833>>>>>            Set psLabel to "Apellido"
-38834>>>>>        End_Object 
-38835>>>>>
-38835>>>>>        Object oentrenadorNacionalidad is a cWebForm
-38837>>>>>            Entry_Item entrenador.Nacionalidad
-38838>>>>>            Set piColumnSpan to 8
-38839>>>>>            Set piColumnIndex to 0
-38840>>>>>            Set peLabelPosition to lpTop
-38841>>>>>            Set psLabel to "Nacionalidad"
-38842>>>>>        End_Object 
-38843>>>>>
-38843>>>>>        Object oequipoNombre is a cWebForm
-38845>>>>>            Entry_Item equipo.Nombre
-38846>>>>>            Set piColumnSpan to 12
-38847>>>>>            Set piColumnIndex to 0
-38848>>>>>            Set peLabelPosition to lpTop
-38849>>>>>            Set psLabel to "Nombre"
-38850>>>>>            Set pbPromptButton to True
-38851>>>>>
-38851>>>>>// ToDo: Fill in the from-child parent Select view object name for navigate forward
-38851>>>>>//            WebRegisterPath ntNavigateForward oSelectView
-38851>>>>>
-38851>>>>>            Procedure OnPrompt
-38854>>>>>                Send NavigatePath
-38855>>>>>            End_Procedure
-38856>>>>>        End_Object 
-38857>>>>>    End_Object 
-38858>>>>>
-38858>>>>>    Object oActionGroup is a cWebMenuGroup
-38860>>>>>
-38860>>>>>        Object oSaveBtn is a cWebMenuItem
-38862>>>>>            Set psCSSClass to "WebSaveMenuItem"
-38863>>>>>            Set psCaption to "Save"
-38864>>>>>
-38864>>>>>            Procedure OnClick
-38867>>>>>                Send Request_Save
-38868>>>>>            End_Procedure
-38869>>>>>
-38869>>>>>        End_Object 
+38795>>>>>>>Use DataDict.pkg
+38795>>>>>>>
+38795>>>>>>>Open entrenador
+38797>>>>>>>Open equipo
+38799>>>>>>>
+38799>>>>>>>Class centrenadorDataDictionary is a DataDictionary
+38800>>>>>>>    
+38800>>>>>>>    Procedure Construct_Object
+38802>>>>>>>        Forward Send Construct_Object
+38804>>>>>>>        Set Main_File to entrenador.File_Number
+38805>>>>>>>
+38805>>>>>>>        Set Add_Server_File to equipo.File_Number
+38806>>>>>>>
+38806>>>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
+38807>>>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
+38808>>>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
+38809>>>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
+38810>>>>>>>
+38810>>>>>>>    End_Procedure
+38811>>>>>>>
+38811>>>>>>>End_Class
+38812>>>>>
+38812>>>>>Object oZoomEntrenador is a cWebView
+38814>>>>>    Set piColumnCount to 12
+38815>>>>>    Set psCaption to "ZoomEntrenador"
+38816>>>>>    Set peWebViewStyle to wvsDrilldown
+38817>>>>>    Set peViewType to vtZoom
+38818>>>>>    Set pbShowCaption to False
+38819>>>>>    Set Verify_Save_Msg to 0
+38820>>>>>    Set piMaxWidth to 1024
+38821>>>>>
+38821>>>>>    Object oliga_DD is a cligaDataDictionary
+38823>>>>>    End_Object 
+38824>>>>>
+38824>>>>>    Object oequipo_DD is a cequipoDataDictionary
+38826>>>>>        Set DDO_Server To oliga_DD
+38827>>>>>    End_Object 
+38828>>>>>
+38828>>>>>    Object oentrenador_DD is a centrenadorDataDictionary
+38830>>>>>        Set DDO_Server To oequipo_DD
+38831>>>>>    End_Object 
+38832>>>>>
+38832>>>>>    Set Main_DD To oentrenador_DD
+38833>>>>>    Set Server  To oentrenador_DD
+38834>>>>>
+38834>>>>>
+38834>>>>>    Object oWebMainPanel is a cWebPanel
+38836>>>>>        Set piColumnCount to 12
+38837>>>>>        WebSetResponsive piColumnCount rmMobile to 4
+38838>>>>>
+38838>>>>>        Object oentrenadorNombre is a cWebForm
+38840>>>>>            Entry_Item entrenador.Nombre
+38841>>>>>            Set piColumnSpan to 10
+38842>>>>>            Set piColumnIndex to 0
+38843>>>>>            Set peLabelPosition to lpTop
+38844>>>>>            Set psLabel to "Nombre"
+38845>>>>>        End_Object 
+38846>>>>>
+38846>>>>>        Object oentrenadorApellido is a cWebForm
+38848>>>>>            Entry_Item entrenador.Apellido
+38849>>>>>            Set piColumnSpan to 10
+38850>>>>>            Set piColumnIndex to 0
+38851>>>>>            Set peLabelPosition to lpTop
+38852>>>>>            Set psLabel to "Apellido"
+38853>>>>>        End_Object 
+38854>>>>>
+38854>>>>>        Object oentrenadorNacionalidad is a cWebForm
+38856>>>>>            Entry_Item entrenador.Nacionalidad
+38857>>>>>            Set piColumnSpan to 8
+38858>>>>>            Set piColumnIndex to 0
+38859>>>>>            Set peLabelPosition to lpTop
+38860>>>>>            Set psLabel to "Nacionalidad"
+38861>>>>>        End_Object 
+38862>>>>>
+38862>>>>>        Object oequipoNombre is a cWebForm
+38864>>>>>            Entry_Item equipo.Nombre
+38865>>>>>            Set piColumnSpan to 12
+38866>>>>>            Set piColumnIndex to 0
+38867>>>>>            Set peLabelPosition to lpTop
+38868>>>>>            Set psLabel to "Nombre"
+38869>>>>>            Set pbPromptButton to True
 38870>>>>>
-38870>>>>>        Object oEditBtn is a cWebMenuItem
-38872>>>>>            Set psCSSClass to "WebEditMenuItem"
-38873>>>>>            Set psCaption to "Edit"
-38874>>>>>            Procedure OnClick
-38877>>>>>                Send ChangeEditMode True
-38878>>>>>                Send SetActionButtons
-38879>>>>>            End_Procedure
-38880>>>>>
-38880>>>>>        End_Object 
-38881>>>>>
-38881>>>>>        Object oDeleteBtn is a cWebMenuItem
-38883>>>>>            Set psCSSClass to "WebDeleteMenuItem"
-38884>>>>>            Set psCaption to "Delete"
-38885>>>>>            Set peActionDisplay to adMenu
-38886>>>>>
-38886>>>>>            Procedure OnClick
-38889>>>>>                Send Request_Delete
-38890>>>>>            End_Procedure
-38891>>>>>
-38891>>>>>        End_Object 
-38892>>>>>
-38892>>>>>        Object oCancelChangesBtn is a cWebMenuItem
-38894>>>>>            Set psCSSClass to "WebIcon_Refresh"
-38895>>>>>            Set psCaption to "Clear Changes"
-38896>>>>>            Set peActionDisplay to adMenu
-38897>>>>>            Procedure OnClick
-38900>>>>>                Send RefreshRecord
-38901>>>>>            End_Procedure
-38902>>>>>
-38902>>>>>        End_Object 
-38903>>>>>    End_Object 
-38904>>>>>
-38904>>>>>    Procedure SetActionButtons
-38907>>>>>        tWebNavigateData NavigateData
-38907>>>>>        tWebNavigateData NavigateData
-38907>>>>>        Boolean bHasRecord
-38907>>>>>        Handle hoDD
-38907>>>>>
-38907>>>>>        Get Server to hoDD
-38908>>>>>        Get GetNavigateData to NavigateData
-38909>>>>>        Get HasRecord of hoDD to bHasRecord
+38870>>>>>// ToDo: Fill in the from-child parent Select view object name for navigate forward
+38870>>>>>//            WebRegisterPath ntNavigateForward oSelectView
+38870>>>>>
+38870>>>>>            Procedure OnPrompt
+38873>>>>>                Send NavigatePath
+38874>>>>>            End_Procedure
+38875>>>>>        End_Object 
+38876>>>>>    End_Object 
+38877>>>>>
+38877>>>>>    Object oActionGroup is a cWebMenuGroup
+38879>>>>>
+38879>>>>>        Object oSaveBtn is a cWebMenuItem
+38881>>>>>            Set psCSSClass to "WebSaveMenuItem"
+38882>>>>>            Set psCaption to "Save"
+38883>>>>>
+38883>>>>>            Procedure OnClick
+38886>>>>>                Send Request_Save
+38887>>>>>            End_Procedure
+38888>>>>>
+38888>>>>>        End_Object 
+38889>>>>>
+38889>>>>>        Object oEditBtn is a cWebMenuItem
+38891>>>>>            Set psCSSClass to "WebEditMenuItem"
+38892>>>>>            Set psCaption to "Edit"
+38893>>>>>            Procedure OnClick
+38896>>>>>                Send ChangeEditMode True
+38897>>>>>                Send SetActionButtons
+38898>>>>>            End_Procedure
+38899>>>>>
+38899>>>>>        End_Object 
+38900>>>>>
+38900>>>>>        Object oDeleteBtn is a cWebMenuItem
+38902>>>>>            Set psCSSClass to "WebDeleteMenuItem"
+38903>>>>>            Set psCaption to "Delete"
+38904>>>>>            Set peActionDisplay to adMenu
+38905>>>>>
+38905>>>>>            Procedure OnClick
+38908>>>>>                Send Request_Delete
+38909>>>>>            End_Procedure
 38910>>>>>
-38910>>>>>        // let's hide all buttons and then Show the ones we want
-38910>>>>>        WebSet pbRender of oEditBtn to False
-38911>>>>>        WebSet pbRender of oSaveBtn to False
-38912>>>>>        WebSet pbRender of oCancelChangesBtn to False
-38913>>>>>        WebSet pbRender of oDeleteBtn to False
-38914>>>>>
-38914>>>>>        If (NavigateData.bReadOnly) Begin
-38916>>>>>            WebSet pbRender of oEditBtn to True
-38917>>>>>        End
-38917>>>>>>
-38917>>>>>        Else Begin
-38918>>>>>            WebSet pbRender of oSaveBtn to True
-38919>>>>>            WebSet pbRender of oCancelChangesBtn to True
-38920>>>>>            WebSet pbRender of oDeleteBtn to bHasRecord
-38921>>>>>        End
-38921>>>>>>
-38921>>>>>    End_Procedure
-38922>>>>>
-38922>>>>>    Procedure OnViewSaved Handle hoServer Boolean bChanged
-38925>>>>>        // Close after save
-38925>>>>>        Send NavigateClose Self
-38926>>>>>    End_Procedure
-38927>>>>>
-38927>>>>>    // this will close the view after a delete
-38927>>>>>    Procedure OnViewDeleted Handle hoDDO
-38930>>>>>        Send NavigateClose Self
-38931>>>>>    End_Procedure
-38932>>>>>
-38932>>>>>    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
-38935>>>>>        Case Begin
-38935>>>>>            Case (NavigateData.eNavigateType = nfFromMain)
-38937>>>>>                // If from main, this is a propbably a main file Select to Zoom.
-38937>>>>>                Case Break
-38938>>>>>
-38938>>>>>            Case (NavigateData.eNavigateType = nfFromParent)
-38941>>>>>                // If from parent, this is a constrained drill down.
-38941>>>>>                Case Break
-38942>>>>>
-38942>>>>>            Case (NavigateData.eNavigateType = nfFromChild)
-38945>>>>>                // If from child, this is a probably a parent Zoom from a Zoom.
-38945>>>>>                Case Break
+38910>>>>>        End_Object 
+38911>>>>>
+38911>>>>>        Object oCancelChangesBtn is a cWebMenuItem
+38913>>>>>            Set psCSSClass to "WebIcon_Refresh"
+38914>>>>>            Set psCaption to "Clear Changes"
+38915>>>>>            Set peActionDisplay to adMenu
+38916>>>>>            Procedure OnClick
+38919>>>>>                Send RefreshRecord
+38920>>>>>            End_Procedure
+38921>>>>>
+38921>>>>>        End_Object 
+38922>>>>>    End_Object 
+38923>>>>>
+38923>>>>>    Procedure SetActionButtons
+38926>>>>>        tWebNavigateData NavigateData
+38926>>>>>        tWebNavigateData NavigateData
+38926>>>>>        Boolean bHasRecord
+38926>>>>>        Handle hoDD
+38926>>>>>
+38926>>>>>        Get Server to hoDD
+38927>>>>>        Get GetNavigateData to NavigateData
+38928>>>>>        Get HasRecord of hoDD to bHasRecord
+38929>>>>>
+38929>>>>>        // let's hide all buttons and then Show the ones we want
+38929>>>>>        WebSet pbRender of oEditBtn to False
+38930>>>>>        WebSet pbRender of oSaveBtn to False
+38931>>>>>        WebSet pbRender of oCancelChangesBtn to False
+38932>>>>>        WebSet pbRender of oDeleteBtn to False
+38933>>>>>
+38933>>>>>        If (NavigateData.bReadOnly) Begin
+38935>>>>>            WebSet pbRender of oEditBtn to True
+38936>>>>>        End
+38936>>>>>>
+38936>>>>>        Else Begin
+38937>>>>>            WebSet pbRender of oSaveBtn to True
+38938>>>>>            WebSet pbRender of oCancelChangesBtn to True
+38939>>>>>            WebSet pbRender of oDeleteBtn to bHasRecord
+38940>>>>>        End
+38940>>>>>>
+38940>>>>>    End_Procedure
+38941>>>>>
+38941>>>>>    Procedure OnViewSaved Handle hoServer Boolean bChanged
+38944>>>>>        // Close after save
+38944>>>>>        Send NavigateClose Self
+38945>>>>>    End_Procedure
 38946>>>>>
-38946>>>>>            Case Else // must be nfUndefined
-38946>>>>>
-38946>>>>>        Case End
-38946>>>>>
-38946>>>>>        Send SetActionButtons
-38947>>>>>
-38947>>>>>    End_Procedure
-38948>>>>>
-38948>>>>>End_Object 
-38949>>>
-38949>>>Use cligaDataDictionary.dd
-38949>>>Use cequipoDataDictionary.dd
-38949>>>Use centrenadorDataDictionary.dd
-38949>>>
-38949>>>Object oSelectEntrenador is a cWebView
-38951>>>    Set psCaption to "SelectEntrenador"
-38952>>>    Set peWebViewStyle to wvsDrilldown
-38953>>>    Set peViewType to vtSelect
-38954>>>    Set piColumnCount to 12
-38955>>>    Set pbShowCaption to False
-38956>>>    Set piMaxWidth to 1024
-38957>>>
-38957>>>    Object oliga_DD is a cligaDataDictionary
-38959>>>    End_Object 
-38960>>>
-38960>>>    Object oequipo_DD is a cequipoDataDictionary
-38962>>>        Set DDO_Server To oliga_DD
-38963>>>    End_Object 
-38964>>>
-38964>>>    Object oentrenador_DD is a centrenadorDataDictionary
-38966>>>        Set DDO_Server To oequipo_DD
-38967>>>    End_Object 
+38946>>>>>    // this will close the view after a delete
+38946>>>>>    Procedure OnViewDeleted Handle hoDDO
+38949>>>>>        Send NavigateClose Self
+38950>>>>>    End_Procedure
+38951>>>>>
+38951>>>>>    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+38954>>>>>        Case Begin
+38954>>>>>            Case (NavigateData.eNavigateType = nfFromMain)
+38956>>>>>                // If from main, this is a propbably a main file Select to Zoom.
+38956>>>>>                Case Break
+38957>>>>>
+38957>>>>>            Case (NavigateData.eNavigateType = nfFromParent)
+38960>>>>>                // If from parent, this is a constrained drill down.
+38960>>>>>                Case Break
+38961>>>>>
+38961>>>>>            Case (NavigateData.eNavigateType = nfFromChild)
+38964>>>>>                // If from child, this is a probably a parent Zoom from a Zoom.
+38964>>>>>                Case Break
+38965>>>>>
+38965>>>>>            Case Else // must be nfUndefined
+38965>>>>>
+38965>>>>>        Case End
+38965>>>>>
+38965>>>>>        Send SetActionButtons
+38966>>>>>
+38966>>>>>    End_Procedure
+38967>>>>>
+38967>>>>>End_Object 
 38968>>>
-38968>>>    Set Main_DD To oentrenador_DD
-38969>>>    Set Server  To oentrenador_DD
-38970>>>
-38970>>>
-38970>>>    Object oList is a cWebList
-38972>>>        Set piColumnSpan to 0
-38973>>>        Set psCSSClass to "MobileList"
-38974>>>        Set pbServerOnRowClick to True
-38975>>>        Set pbFillHeight to True
-38976>>>        Set pbShowHeader to False
-38977>>>        Set piSortColumn to 0
-38978>>>
-38978>>>        Object oentrenadorNombre is a cWebColumn
-38980>>>            Entry_Item entrenador.Nombre
-38981>>>            Set psCaption to "entrenador.Nombre"
-38982>>>            Set piWidth to 600
-38983>>>        End_Object 
-38984>>>
-38984>>>        Object oentrenadorApellido is a cWebColumn
-38986>>>            Entry_Item entrenador.Apellido
-38987>>>            Set psCaption to "entrenador.Apellido"
-38988>>>            Set piWidth to 600
-38989>>>        End_Object 
-38990>>>
-38990>>>        Object oequipoNombre is a cWebColumn
-38992>>>            Entry_Item equipo.Nombre
-38993>>>            Set psCaption to "equipo.Nombre"
-38994>>>            Set piWidth to 1201
-38995>>>        End_Object 
-38996>>>
-38996>>>        Object oDetailButton is a cWebColumnButton
-38998>>>            Set psCaption to "btn"
-38999>>>            Set piWidth to 45
-39000>>>            Set pbFixedWidth to True
-39001>>>            Set pbResizable to False
-39002>>>            Set piListRowSpan to 1
-39003>>>            Set psBtnCssClass to "WebButtonIcon WebIcon_Info"
-39004>>>            Set peAlign to alignRight
-39005>>>
-39005>>>            WebRegisterPath ntNavigateForward oZoomEntrenador
-39011>>>
-39011>>>            Procedure OnClick
-39014>>>                Send NavigatePath
-39015>>>            End_Procedure
-39016>>>
-39016>>>        End_Object 
-39017>>>
-39017>>>        WebRegisterPath ntNavigateForward oZoomEntrenador
-39023>>>
-39023>>>        Procedure OnRowClick String sRowId
-39026>>>            tWebNavigateData NavigateData
-39026>>>            tWebNavigateData NavigateData
-39026>>>            Get GetNavigateData to NavigateData
-39027>>>
-39027>>>            Case Begin
-39027>>>                Case (NavigateData.eNavigateType = nfFromParent)
-39029>>>                    Send NavigateForward of oZoomEntrenador Self
-39030>>>                    Case Break
-39031>>>
-39031>>>                Case (NavigateData.eNavigateType = nfFromChild)
-39034>>>                    Send NavigateClose Self
-39035>>>                    Case Break
+38968>>>Use cligaDataDictionary.dd
+38968>>>Use cequipoDataDictionary.dd
+38968>>>Use centrenadorDataDictionary.dd
+38968>>>
+38968>>>Object oSelectEntrenador is a cWebView
+38970>>>    Set psCaption to "SelectEntrenador"
+38971>>>    Set peWebViewStyle to wvsDrilldown
+38972>>>    Set peViewType to vtSelect
+38973>>>    Set piColumnCount to 12
+38974>>>    Set pbShowCaption to False
+38975>>>    Set piMaxWidth to 1024
+38976>>>
+38976>>>    Object oliga_DD is a cligaDataDictionary
+38978>>>    End_Object 
+38979>>>
+38979>>>    Object oequipo_DD is a cequipoDataDictionary
+38981>>>        Set DDO_Server To oliga_DD
+38982>>>    End_Object 
+38983>>>
+38983>>>    Object oentrenador_DD is a centrenadorDataDictionary
+38985>>>        Set DDO_Server To oequipo_DD
+38986>>>    End_Object 
+38987>>>
+38987>>>    Set Main_DD To oentrenador_DD
+38988>>>    Set Server  To oentrenador_DD
+38989>>>
+38989>>>
+38989>>>    Object oList is a cWebList
+38991>>>        Set piColumnSpan to 0
+38992>>>        Set psCSSClass to "MobileList"
+38993>>>        Set pbServerOnRowClick to True
+38994>>>        Set pbFillHeight to True
+38995>>>        Set pbShowHeader to False
+38996>>>        Set piSortColumn to 0
+38997>>>
+38997>>>        Object oentrenadorNombre is a cWebColumn
+38999>>>            Entry_Item entrenador.Nombre
+39000>>>            Set psCaption to "entrenador.Nombre"
+39001>>>            Set piWidth to 600
+39002>>>        End_Object 
+39003>>>
+39003>>>        Object oentrenadorApellido is a cWebColumn
+39005>>>            Entry_Item entrenador.Apellido
+39006>>>            Set psCaption to "entrenador.Apellido"
+39007>>>            Set piWidth to 600
+39008>>>        End_Object 
+39009>>>
+39009>>>        Object oequipoNombre is a cWebColumn
+39011>>>            Entry_Item equipo.Nombre
+39012>>>            Set psCaption to "equipo.Nombre"
+39013>>>            Set piWidth to 1201
+39014>>>        End_Object 
+39015>>>
+39015>>>        Object oDetailButton is a cWebColumnButton
+39017>>>            Set psCaption to "btn"
+39018>>>            Set piWidth to 45
+39019>>>            Set pbFixedWidth to True
+39020>>>            Set pbResizable to False
+39021>>>            Set piListRowSpan to 1
+39022>>>            Set psBtnCssClass to "WebButtonIcon WebIcon_Info"
+39023>>>            Set peAlign to alignRight
+39024>>>
+39024>>>            WebRegisterPath ntNavigateForward oZoomEntrenador
+39030>>>
+39030>>>            Procedure OnClick
+39033>>>                Send NavigatePath
+39034>>>            End_Procedure
+39035>>>
+39035>>>        End_Object 
 39036>>>
-39036>>>                Case (NavigateData.eNavigateType = nfFromMain)
-39039>>>                    Send NavigateClose Self
-39040>>>                    Case Break
-39041>>>
-39041>>>                Case Else // must be nfUndefined
-39041>>>                    Send NavigateForward of oZoomEntrenador Self
+39036>>>        WebRegisterPath ntNavigateForward oZoomEntrenador
 39042>>>
-39042>>>            Case End
-39042>>>        End_Procedure
-39043>>>
-39043>>>    End_Object 
-39044>>>
-39044>>>    Object oActionGroup is a cWebMenuGroup
+39042>>>        Procedure OnRowClick String sRowId
+39045>>>            tWebNavigateData NavigateData
+39045>>>            tWebNavigateData NavigateData
+39045>>>            Get GetNavigateData to NavigateData
 39046>>>
-39046>>>        Object oSearch is a cWebMenuItem
-39048>>>            Set psCSSClass to "WebPromptMenuItem"
-39049>>>            Set psCaption to "Search"
+39046>>>            Case Begin
+39046>>>                Case (NavigateData.eNavigateType = nfFromParent)
+39048>>>                    Send NavigateForward of oZoomEntrenador Self
+39049>>>                    Case Break
 39050>>>
-39050>>>            Procedure OnClick
-39053>>>                Send Search of oList
-39054>>>            End_Procedure
+39050>>>                Case (NavigateData.eNavigateType = nfFromChild)
+39053>>>                    Send NavigateClose Self
+39054>>>                    Case Break
 39055>>>
-39055>>>        End_Object 
-39056>>>
-39056>>>        Object oNewButton is a cWebMenuItem
-39058>>>            Set psCSSClass to "WebClearMenuItem"
-39059>>>            Set psCaption to "New"
+39055>>>                Case (NavigateData.eNavigateType = nfFromMain)
+39058>>>                    Send NavigateClose Self
+39059>>>                    Case Break
 39060>>>
-39060>>>            WebRegisterPath ntNavigateForward oZoomEntrenador
-39066>>>
-39066>>>            Procedure OnClick
-39069>>>                Send NavigatePath
-39070>>>            End_Procedure
-39071>>>
-39071>>>            Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
-39074>>>                Move True to NavigateData.bNewRecord
-39075>>>            End_Procedure
-39076>>>
-39076>>>        End_Object 
-39077>>>    End_Object 
-39078>>>
-39078>>>    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
-39081>>>        WebSet pbRender of oNewButton to True
-39082>>>        WebSet pbRender of oDetailButton to True
-39083>>>
-39083>>>        Case Begin
-39083>>>            Case (NavigateData.eNavigateType = nfFromParent)
-39085>>>                // If from parent, this is a constrained drill down
-39085>>>                // If Row select does main-zoom we don't need this
-39085>>>                WebSet pbRender of oDetailButton to False
-39086>>>                Case Break
-39087>>>
-39087>>>            Case (NavigateData.eNavigateType = nfFromChild)
-39090>>>                // If from child, this is a probably a parent lookup from a Zoom
-39090>>>                Case Break
-39091>>>
-39091>>>            Case (NavigateData.eNavigateType = nfFromMain)
-39094>>>                // If from main, this is a probably a main-file lookup from a Zoom
-39094>>>                WebSet pbRender of oDetailButton to False
-39095>>>                Case Break
-39096>>>
-39096>>>            Case Else // must be nfUndefined
-39096>>>                // This may be the start of a drilldown query or this may be used for some kind of custom query.
-39096>>>                // If Row select does main-zoom we don't need this
-39096>>>                WebSet pbRender of oDetailButton to False
+39060>>>                Case Else // must be nfUndefined
+39060>>>                    Send NavigateForward of oZoomEntrenador Self
+39061>>>
+39061>>>            Case End
+39061>>>        End_Procedure
+39062>>>
+39062>>>    End_Object 
+39063>>>
+39063>>>    Object oActionGroup is a cWebMenuGroup
+39065>>>
+39065>>>        Object oSearch is a cWebMenuItem
+39067>>>            Set psCSSClass to "WebPromptMenuItem"
+39068>>>            Set psCaption to "Search"
+39069>>>
+39069>>>            Procedure OnClick
+39072>>>                Send Search of oList
+39073>>>            End_Procedure
+39074>>>
+39074>>>        End_Object 
+39075>>>
+39075>>>        Object oNewButton is a cWebMenuItem
+39077>>>            Set psCSSClass to "WebClearMenuItem"
+39078>>>            Set psCaption to "New"
+39079>>>
+39079>>>            WebRegisterPath ntNavigateForward oZoomEntrenador
+39085>>>
+39085>>>            Procedure OnClick
+39088>>>                Send NavigatePath
+39089>>>            End_Procedure
+39090>>>
+39090>>>            Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
+39093>>>                Move True to NavigateData.bNewRecord
+39094>>>            End_Procedure
+39095>>>
+39095>>>        End_Object 
+39096>>>    End_Object 
 39097>>>
-39097>>>        Case End
-39097>>>
-39097>>>    End_Procedure
-39098>>>
-39098>>>
-39098>>>End_Object 
-39099>    Use ZoomEntrenador.wo
-39099>    Set phoDefaultView to oDashboard
-39100>
-39100>End_Object
-39101>
-39101>Send StartWebApp of oWebApp
-39102>
+39097>>>    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+39100>>>        WebSet pbRender of oNewButton to True
+39101>>>        WebSet pbRender of oDetailButton to True
+39102>>>
+39102>>>        Case Begin
+39102>>>            Case (NavigateData.eNavigateType = nfFromParent)
+39104>>>                // If from parent, this is a constrained drill down
+39104>>>                // If Row select does main-zoom we don't need this
+39104>>>                WebSet pbRender of oDetailButton to False
+39105>>>                Case Break
+39106>>>
+39106>>>            Case (NavigateData.eNavigateType = nfFromChild)
+39109>>>                // If from child, this is a probably a parent lookup from a Zoom
+39109>>>                Case Break
+39110>>>
+39110>>>            Case (NavigateData.eNavigateType = nfFromMain)
+39113>>>                // If from main, this is a probably a main-file lookup from a Zoom
+39113>>>                WebSet pbRender of oDetailButton to False
+39114>>>                Case Break
+39115>>>
+39115>>>            Case Else // must be nfUndefined
+39115>>>                // This may be the start of a drilldown query or this may be used for some kind of custom query.
+39115>>>                // If Row select does main-zoom we don't need this
+39115>>>                WebSet pbRender of oDetailButton to False
+39116>>>
+39116>>>        Case End
+39116>>>
+39116>>>    End_Procedure
+39117>>>
+39117>>>
+39117>>>End_Object 
+39118>    Use ZoomEntrenador.wo
+39118>    Set phoDefaultView to oDashboard
+39119>
+39119>End_Object
+39120>
+39120>Send StartWebApp of oWebApp
+39121>
 Summary
-Memory Available: 6125993984
+Memory Available: 6257479680
 Total Warnings : 0
 Total Errors   : 0
-Total Symbols  : 25616
+Total Symbols  : 25617
 Total Resources: 0
-Total Commands : 39101
+Total Commands : 39120
 Total Windows  : 0
 Total Pages    : 0
-Static Data    : 486541
-Message area   : 263183
-Total Blocks   : 17378
+Static Data    : 486805
+Message area   : 263440
+Total Blocks   : 17385
