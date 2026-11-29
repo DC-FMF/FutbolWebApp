@@ -1,5 +1,5 @@
 Compiling Program: C:\DataFlex Projects\FutbolWebApp\AppSrc\WebApp.src
-Memory Available: 6844198912
+Memory Available: 5522313216
 1>Use AllWebAppClasses.pkg
 Using pre-compiled package ALLWEBAPPCLASSES.PKG
 Including file: AllWebAppClasses.x64.pkd    (C:\Program Files\DataFlex 25.0\Pkg\AllWebAppClasses.x64.pkd)
@@ -1451,10 +1451,10 @@ Including file: Dashboard.wo    (C:\DataFlex Projects\FutbolWebApp\AppSrc\Dashbo
 37353>>>
 37353>>>    Set piMaxWidth to 1024
 37354>>>    
-37354>>>    Set psCaption to "Dashboard"
+37354>>>    Set psCaption to "Futbol Web App"
 37355>>>    Set peViewType to vtUndefined
 37356>>>    Set pbShowCaption to False
-37357>>>    Set psCSSClass to "Dashboard"
+37357>>>    Set psCSSClass to "Dashboard DcDashboard"
 37358>>>    
 37358>>>    Object oWebMainPanel is a cWebPanel
 37360>>>        Set piColumnCount to 24
@@ -1468,13 +1468,13 @@ Including file: Dashboard.wo    (C:\DataFlex Projects\FutbolWebApp\AppSrc\Dashbo
 37366>>>            Set pbShowBorder to False
 37367>>>            Set pbShowCaption to False
 37368>>>            Set piColumnCount to 12
-37369>>>            Set psCSSClass to "TilesGroup"
+37369>>>            Set psCSSClass to "TilesGroup DcTilesGroup"
 37370>>>    
-37370>>>            // 0. Tile de bienvenida (mantenido de la plantilla)
+37370>>>            // 0. Tile de bienvenida
 37370>>>            Object oWelcomeTile is a cWebHtmlBox
 37372>>>                Set piColumnSpan to 6
-37373>>>                Set psCSSClass to "Tile Light"
-37374>>>                Set psHtml to '<div class="WebCon_Sizer"><div class="Tile_Title">Bienvenido</div><div class="Tile_Subtitle">FutbolWebApp</div></div>'
+37373>>>                Set psCSSClass to "Tile DcTileWelcome"
+37374>>>                Set psHtml to '<div class="WebCon_Sizer"><div class="Tile_Title">Bienvenido</div><div class="Tile_Subtitle">Admin</div></div>'
 37375>>>    
 37375>>>                Procedure OnLoad
 37378>>>                    Send UpdateHTML ('<div class="WebCon_Sizer">' + ;                                     '<div class="Tile_Title">Bienvenido</div>' + ;                                     '<div class="Tile_Subtitle">' - htmlEncode(psUserName(ghoWebSessionManager)) - '</div>' + ;                                     '</div>')
@@ -1486,7 +1486,7 @@ Including file: Dashboard.wo    (C:\DataFlex Projects\FutbolWebApp\AppSrc\Dashbo
 37383>>>                Set pbServerOnClick to True
 37384>>>                Set piColumnSpan to 6
 37385>>>                Set piColumnIndex to 6
-37386>>>                Set psCSSClass to "Tile LightAlternate"
+37386>>>                Set psCSSClass to "Tile DcTile"
 37387>>>                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div class="Tile_Title">Ligas</div><div class="Tile_Subtitle">Competiciones</div></div>'
 37388>>>                
 37388>>>                WebRegisterPath ntNavigateForwardCustom oSelectLiga
@@ -1500,7 +1500,7 @@ Including file: Dashboard.wo    (C:\DataFlex Projects\FutbolWebApp\AppSrc\Dashbo
 37400>>>            Object oTileEquipo is a cWebHtmlBox
 37402>>>                Set pbServerOnClick to True
 37403>>>                Set piColumnSpan to 6
-37404>>>                Set psCSSClass to "Tile Dark"
+37404>>>                Set psCSSClass to "Tile DcTile"
 37405>>>                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div class="Tile_Title">Equipos</div><div class="Tile_Subtitle">Clubes</div></div>'
 37406>>>    
 37406>>>                WebRegisterPath ntNavigateForwardCustom oSelectEquipo
@@ -1515,7 +1515,7 @@ Including file: Dashboard.wo    (C:\DataFlex Projects\FutbolWebApp\AppSrc\Dashbo
 37420>>>                Set pbServerOnClick to True
 37421>>>                Set piColumnSpan to 6
 37422>>>                Set piColumnIndex to 6
-37423>>>                Set psCSSClass to "Tile DarkAlternate"
+37423>>>                Set psCSSClass to "Tile DcTile"
 37424>>>                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div class="Tile_Title">Jugadores</div><div class="Tile_Subtitle">Plantillas</div></div>'
 37425>>>            
 37425>>>                WebRegisterPath ntNavigateForwardCustom oSelectJugador
@@ -1529,7 +1529,7 @@ Including file: Dashboard.wo    (C:\DataFlex Projects\FutbolWebApp\AppSrc\Dashbo
 37437>>>            Object oTileEntrenador is a cWebHtmlBox
 37439>>>                Set pbServerOnClick to True
 37440>>>                Set piColumnSpan to 6
-37441>>>                Set psCSSClass to "Tile Light"
+37441>>>                Set psCSSClass to "Tile DcTile"
 37442>>>                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div class="Tile_Title">Entrenadores</div><div class="Tile_Subtitle">Cuerpo Técnico</div></div>'
 37443>>>            
 37443>>>                WebRegisterPath ntNavigateForwardCustom oSelectEntrenador
@@ -1544,7 +1544,7 @@ Including file: Dashboard.wo    (C:\DataFlex Projects\FutbolWebApp\AppSrc\Dashbo
 37457>>>                Set pbServerOnClick to True
 37458>>>                Set piColumnSpan to 6
 37459>>>                Set piColumnIndex to 6
-37460>>>                Set psCSSClass to "Tile LightAlternate"
+37460>>>                Set psCSSClass to "Tile DcTile"
 37461>>>                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div class="Tile_Title">Posiciones</div><div class="Tile_Subtitle">Demarcaciones</div></div>'
 37462>>>            
 37462>>>                WebRegisterPath ntNavigateForwardCustom oSelectPosicion
@@ -3435,7 +3435,7 @@ Including file: centrenadorDataDictionary.dd    (C:\DataFlex Projects\FutbolWebA
 39061>Send StartWebApp of oWebApp
 39062>
 Summary
-Memory Available: 6840168448
+Memory Available: 5514530816
 Total Warnings : 0
 Total Errors   : 0
 Total Symbols  : 25610
@@ -3443,6 +3443,6 @@ Total Resources: 0
 Total Commands : 39061
 Total Windows  : 0
 Total Pages    : 0
-Static Data    : 485965
+Static Data    : 485969
 Message area   : 262664
 Total Blocks   : 17363
