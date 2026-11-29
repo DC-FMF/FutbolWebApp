@@ -4,6 +4,8 @@
 
 Use cWebView.pkg
 Use cWebPanel.pkg
+Use cWebGroup.pkg
+Use cWebHtmlBox.pkg
 Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebForm.pkg
@@ -13,51 +15,71 @@ Use cequipoDataDictionary.dd
 
 Object oZoomEquipo is a cWebView
     Set piColumnCount to 12
-    Set psCaption to "ZoomEquipo"
+    Set psCaption to "Equipo"
     Set peWebViewStyle to wvsDrilldown
     Set peViewType to vtZoom
     Set pbShowCaption to False
     Set Verify_Save_Msg to 0
     Set piMaxWidth to 1024
+    Set psCSSClass to "DcZoomView"
 
     Object oliga_DD is a cligaDataDictionary
     End_Object 
 
     Object oequipo_DD is a cequipoDataDictionary
-        Set DDO_Server To oliga_DD
+        Set DDO_Server to oliga_DD
     End_Object 
 
-    Set Main_DD To oequipo_DD
-    Set Server  To oequipo_DD
+    Set Main_DD to oequipo_DD
+    Set Server  to oequipo_DD
 
 
     Object oWebMainPanel is a cWebPanel
         Set piColumnCount to 12
         WebSetResponsive piColumnCount rmMobile to 4
+        Set psCSSClass to "DcZoomPanel"
 
-        Object oequipoNombre is a cWebForm
-            Entry_Item equipo.Nombre
+        // Tarjeta blanca redondeada con escudo (placeholder) y datos del equipo
+        Object oFormCard is a cWebGroup
             Set piColumnSpan to 12
             Set piColumnIndex to 0
-            Set peLabelPosition to lpTop
-            Set psLabel to "Nombre"
-        End_Object 
+            Set piColumnCount to 12
+            Set pbShowBorder to False
+            Set pbShowCaption to False
+            Set psCSSClass to "DcFormCard"
 
-        Object oligaNombre is a cWebForm
-            Entry_Item liga.Nombre
-            Set piColumnSpan to 12
-            Set piColumnIndex to 0
-            Set peLabelPosition to lpTop
-            Set psLabel to "Nombre"
-            Set pbPromptButton to True
+            // Hueco reservado para el futuro escudo del equipo (sin tocar BD ni DDOs)
+            Object oEscudoPlaceholder is a cWebHtmlBox
+                Set piColumnSpan to 12
+                Set piColumnIndex to 0
+                Set psCSSClass to "DcMediaPlaceholder"
+                Set psHtml to '<div class="DcMediaBox"><div class="DcMediaCircle">🛡️</div><div class="DcMediaHint">Escudo del club (próximamente)</div></div>'
+            End_Object
+
+            Object oequipoNombre is a cWebForm
+                Entry_Item equipo.Nombre
+                Set piColumnSpan to 12
+                Set piColumnIndex to 0
+                Set peLabelPosition to lpTop
+                Set psLabel to "Equipo"
+            End_Object 
+
+            Object oligaNombre is a cWebForm
+                Entry_Item liga.Nombre
+                Set piColumnSpan to 12
+                Set piColumnIndex to 0
+                Set peLabelPosition to lpTop
+                Set psLabel to "Liga"
+                Set pbPromptButton to False
 
 // ToDo: Fill in the from-child parent Select view object name for navigate forward
 //            WebRegisterPath ntNavigateForward oSelectView
 
-            Procedure OnPrompt
-                Send NavigatePath
-            End_Procedure
-        End_Object 
+                Procedure OnPrompt
+                    Send NavigatePath
+                End_Procedure
+            End_Object 
+        End_Object
     End_Object 
 
     Object oActionGroup is a cWebMenuGroup
@@ -161,4 +183,4 @@ Object oZoomEquipo is a cWebView
 
     End_Procedure
 
-End_Object 
+End_Object
