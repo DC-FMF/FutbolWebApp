@@ -9,6 +9,7 @@ Use cWebHtmlBox.pkg
 Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebForm.pkg
+Use SelectLiga.wo
 
 Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
@@ -24,7 +25,10 @@ Object oZoomEquipo is a cWebView
     Set psCSSClass to "DcZoomView"
 
     Object oliga_DD is a cligaDataDictionary
-    End_Object 
+        Set Field_Option Field liga.Nombre DD_DISPLAYONLY to False
+        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to False
+        Set Foreign_Field_Option DD_DEFAULT DD_NOPUT to True
+    End_Object
 
     Object oequipo_DD is a cequipoDataDictionary
         Set DDO_Server to oliga_DD
@@ -70,10 +74,11 @@ Object oZoomEquipo is a cWebView
                 Set piColumnIndex to 0
                 Set peLabelPosition to lpTop
                 Set psLabel to "Liga"
-                Set pbPromptButton to False
+                Set pbPromptButton to True
+                Set pbEnabled to True
 
-// ToDo: Fill in the from-child parent Select view object name for navigate forward
-//            WebRegisterPath ntNavigateForward oSelectView
+
+            WebRegisterPath ntNavigateForward oSelectLiga
 
                 Procedure OnPrompt
                     Send NavigatePath

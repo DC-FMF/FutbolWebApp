@@ -4,6 +4,14 @@ Open jugador
 Open jugadorposicion
 Open equipo
 
+// Tabla de validación basada en CodeMast / CodeType (Tipo: NAC)
+Object oJugadorNacionalidad_VT is a CodeValidationTable
+    Set Type_Value to "NAC"
+    Set Allow_Blank_State to True
+    Set Table_Title to "Nacionalidades"
+End_Object
+
+
 Class cjugadorDataDictionary is a DataDictionary
     
     Procedure Construct_Object
@@ -30,6 +38,9 @@ Class cjugadorDataDictionary is a DataDictionary
         Set Field_Option Field jugador.Nombre DD_REQUIRED to True
         Set Field_Option Field jugador.Apellido DD_REQUIRED to True
 
+        // Validación de nacionalidad con CodeMast
+        Set Field_Value_Table Field jugador.Nacionalidad to oJugadorNacionalidad_VT
+        
     End_Procedure
 
 End_Class
