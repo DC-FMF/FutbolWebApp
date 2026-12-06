@@ -3,6 +3,13 @@
 Open entrenador
 Open equipo
 
+// Antes de Class centrenadorDataDictionary:
+Object oEntrenadorNacionalidad_VT is a CodeValidationTable
+    Set Type_Value to "NAC"
+    Set Allow_Blank_State to True
+    Set Table_Title to "Nacionalidades"
+End_Object
+
 Class centrenadorDataDictionary is a DataDictionary
     
     Procedure Construct_Object
@@ -29,6 +36,9 @@ Class centrenadorDataDictionary is a DataDictionary
         // Campos NOT NULL requeridos
         Set Field_Option Field entrenador.Nombre DD_REQUIRED to True
         Set Field_Option Field entrenador.Apellido DD_REQUIRED to True
+        
+        // Validación de nacionalidad con CodeMast
+        Set Field_Value_Table Field entrenador.Nacionalidad to oEntrenadorNacionalidad_VT
 
     End_Procedure
 
