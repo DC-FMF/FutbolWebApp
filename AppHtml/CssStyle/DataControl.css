@@ -227,3 +227,25 @@
   color: #5B7069;
   font-weight: 500;
 }
+
+/* Corrección de contraste en menús desplegables de la cabecera (Delete, Clear Changes, etc.) */
+.HeaderPanel ul.WebMenuList,
+.HeaderPanel .WebMenuList,
+.HeaderPanel ul li.WebMenuItem {
+  background-color: #FFFFFF !important;
+  color: #10241E !important;
+}
+
+.HeaderPanel .WebMenuList span,
+.HeaderPanel .WebMenuList a,
+.HeaderPanel ul li.WebMenuItem span,
+.HeaderPanel ul li.WebMenuItem a {
+  color: #10241E !important;
+}
+
+.HeaderPanel ul li.WebMenuItem:hover,
+.HeaderPanel ul li.WebMenuItem:hover span,
+.HeaderPanel ul li.WebMenuItem:hover a {
+  background-color: #E6F9F1 !important;
+  color: #0A2E25 !important;
+}
