@@ -4,6 +4,18 @@
 
 Use cWebView.pkg
 Use cWebPanel.pkg
+Use cWebGroup.pkg
+Use cWebHtmlBox.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
+Use cWebButton.pkg
+Use cWebDragDropHelper.pkg
+
+Use cligaDataDictionary.dd
+Use cequipoDataDictionary.dd
+Use cjugadorDataDictionary.dd
+Use cposicionDataDictionary.dd
+Use cjugadorposicionDataDictionary.dd
 
 Object oSelectJugadorPosicion is a cWebView
     Set psCaption to "Editar Posiciones"
@@ -11,11 +23,282 @@ Object oSelectJugadorPosicion is a cWebView
     Set peViewType to vtSelect
     Set piColumnCount to 12
     Set pbShowCaption to False
+    Set Verify_Save_Msg to 0
+    Set Verify_Delete_Msg to 0
     Set piMaxWidth to 1024
+    Set psCSSClass to "DcZoomView"
+
+    Object oliga_DD is a cligaDataDictionary
+    End_Object 
+
+    Object oequipo_DD is a cequipoDataDictionary
+        Set DDO_Server to oliga_DD
+    End_Object 
+
+    Object ojugador_DD is a cjugadorDataDictionary
+        Set DDO_Server to oequipo_DD
+    End_Object 
+
+    // DDO independiente para listar todas las posiciones a la izquierda
+    Object oposicionTotal_DD is a cposicionDataDictionary
+    End_Object 
+
+    // DDO servidor padre de posicion para la relación jugadorposicion
+    Object oposicion_DD is a cposicionDataDictionary
+    End_Object 
+
+    // DDO hijo restringido al jugador activo (lista derecha)
+    Object ojugadorposicion_DD is a cjugadorposicionDataDictionary
+        Set DDO_Server to ojugador_DD
+        Set DDO_Server to oposicion_DD
+        Set Constrain_File to jugador.File_Number
+    End_Object 
+
+    Set Main_DD to ojugador_DD
+    Set Server  to ojugador_DD
 
     Object oWebMainPanel is a cWebPanel
         Set piColumnCount to 12
         WebSetResponsive piColumnCount rmMobile to 4
+        Set psCSSClass to "DcZoomPanel DcDualPanel"
+
+        // Cabecera contextual con el nombre del jugador activo
+        Object oJugadorInfoBox is a cWebHtmlBox
+            Set piColumnSpan to 12
+            Set piColumnIndex to 0
+            Set psCSSClass to "DcDualHeader"
+            Set psHtml to "Jugador"
+        End_Object
+
+        // 1. Listado izquierdo: Todas las posiciones disponibles
+        Object oPosicionesTotalesList is a cWebList
+            Set Server to oposicionTotal_DD
+            Set piColumnSpan to 5
+            Set piColumnIndex to 0
+            Set psCSSClass to "MobileList DcList DcDualList"
+            Set pbShowHeader to True
+            Set pbFillHeight to False
+            Set pbScroll to True
+            Set piSortColumn to 0
+
+            Object oColTodasNombre is a cWebColumn
+                Entry_Item posicion.Nombre
+                Set psCaption to "Posiciones Totales"
+                Set piWidth to 300
+            End_Object
+        End_Object
+
+        // 2. Columna central: Botones de añadir y quitar centrados
+        Object oAccionesGrupo is a cWebGroup
+            Set piColumnSpan to 2
+            Set piColumnIndex to 5
+            Set piColumnCount to 1
+            Set pbShowBorder to False
+            Set pbShowCaption to False
+            Set psCSSClass to "DcDualActions"
+
+            Object oAnadirBtn is a cWebButton
+                Set psCaption to ("->" + Character(10) + "Añadir")
+                Set piColumnSpan to 1
+                Set piColumnIndex to 0
+                Set psCSSClass to "AppBtn DcBtnPrimary DcDualBtn"
+
+                Procedure OnClick
+                    Send AnadirPosicion ""
+                End_Procedure
+            End_Object
+
+            Object oQuitarBtn is a cWebButton
+                Set psCaption to ("<-" + Character(10) + "Quitar")
+                Set piColumnSpan to 1
+                Set piColumnIndex to 0
+                Set psCSSClass to "AppBtn DcBtnPrimary DcDualBtn"
+
+                Procedure OnClick
+                    Send QuitarPosicion ""
+                End_Procedure
+            End_Object
+        End_Object
+
+        // 3. Listado derecho: Posiciones asignadas al jugador activo
+        Object oPosicionesJugadorList is a cWebList
+            Set Server to ojugadorposicion_DD
+            Set piColumnSpan to 5
+            Set piColumnIndex to 7
+            Set psCSSClass to "MobileList DcList DcDualList"
+            Set pbShowHeader to True
+            Set pbFillHeight to False
+            Set pbScroll to True
+
+            Object oColJugadorPosNombre is a cWebColumn
+                Entry_Item posicion.Nombre
+                Set psCaption to "Posiciones del Jugador"
+                Set piWidth to 300
+            End_Object
+        End_Object
     End_Object
+
+ 
+        // Soporte Drag & Drop entre ambas listas (lee la fila realmente arrastrada con tWebListDragData)
+        Object oDragDropHelper is a cWebDragDropHelper
+            Send RegisterDragSource oPosicionesTotalesList C_WebDragListRow
+            Send RegisterDragSource oPosicionesJugadorList C_WebDragListRow
+    
+            Send RegisterDropTarget oPosicionesJugadorList C_WebDropOnControl
+            Send RegisterDropTarget oPosicionesTotalesList C_WebDropOnControl
+    
+            Procedure OnDrop Handle hoDragSource Handle hoDropTarget WebDropPosition eDropPosition
+                tWebListDragData tDragData
+                String sDraggedRowId
+    
+                Get DragData of hoDragSource to tDragData
+                Move tDragData.data.sRowId to sDraggedRowId
+    
+                If (hoDragSource = oPosicionesTotalesList and hoDropTarget = oPosicionesJugadorList) Begin
+                    Send AnadirPosicion sDraggedRowId
+                End
+                Else If (hoDragSource = oPosicionesJugadorList and hoDropTarget = oPosicionesTotalesList) Begin
+                    Send QuitarPosicion sDraggedRowId
+                End
+            End_Procedure
+        End_Object
+
+        // Recarga desde el inicio la lista del jugador (vacía la rejilla limpiamente si quedan 0 registros)
+        Procedure RefrescarPosicionesJugador RowID riJugador
+            Clear jugadorposicion
+            Send Clear of ojugadorposicion_DD
+    
+            If (not(HasRecord(ojugador_DD))) Begin
+                Send FindByRowId of ojugador_DD jugador.File_Number riJugador
+            End
+    
+            WebSet psCurrentRowId of oPosicionesJugadorList to ""
+            Send Rebuild_Constraints of ojugadorposicion_DD
+            Send FindFromTop of oPosicionesJugadorList
+        End_Procedure
+
+    // Añade la posición indicada (o la seleccionada en la lista izquierda) al jugador activo
+    Procedure AnadirPosicion String sRowIdParam
+        Integer iJugadorID iPosicionID
+        Boolean bExiste bErr
+        String sRowId
+        RowID riJugador riPosicion
+
+        If (not(HasRecord(ojugador_DD))) Begin
+            Procedure_Return
+        End
+
+        Get CurrentRowId of ojugador_DD to riJugador
+        Move jugador.ID to iJugadorID
+
+        If (sRowIdParam <> "") Begin
+            Move sRowIdParam to sRowId
+        End
+        Else Begin
+            WebGet psCurrentRowId of oPosicionesTotalesList to sRowId
+        End
+
+        If (sRowId = "") Begin
+            Send ShowInfoBox "Selecciona una posición de la lista de Posiciones Totales." "Aviso"
+            Procedure_Return
+        End
+
+        Move (DeserializeRowId(sRowId)) to riPosicion
+        Send FindByRowId of oposicionTotal_DD posicion.File_Number riPosicion
+        If (not(HasRecord(oposicionTotal_DD))) Begin
+            Send ShowInfoBox "Selecciona una posición válida de Posiciones Totales." "Aviso"
+            Procedure_Return
+        End
+
+        Move posicion.ID to iPosicionID
+
+        // Comprobación de duplicados recorriendo la tabla jugadorposicion
+        Move False to bExiste
+        Clear jugadorposicion
+        Find GE jugadorposicion by Index.1
+        While (Found)
+            If (jugadorposicion.JugadorID = iJugadorID and jugadorposicion.PosicionID = iPosicionID) Begin
+                Move True to bExiste
+            End
+            Find GT jugadorposicion by Index.1
+        Loop
+
+        If (bExiste) Begin
+            Send ShowInfoBox "Este jugador ya tiene asignada esa posición." "Posición duplicada"
+            Procedure_Return
+        End
+
+        // Limpiamos el DDO hijo para insertar un registro nuevo
+        Send Clear of ojugadorposicion_DD
+
+        If (not(HasRecord(ojugador_DD))) Begin
+            Send FindByRowId of ojugador_DD jugador.File_Number riJugador
+        End
+        Send FindByRowId of oposicion_DD posicion.File_Number riPosicion
+
+        // Rellenamos las claves foráneas y guardamos mediante Request_Validate + Request_Save
+        Set Field_Changed_Value of ojugadorposicion_DD Field jugadorposicion.JugadorID to iJugadorID
+        Set Field_Changed_Value of ojugadorposicion_DD Field jugadorposicion.PosicionID to iPosicionID
+
+        Get Request_Validate of ojugadorposicion_DD to bErr
+        If (not(bErr)) Begin
+            Send Request_Save of ojugadorposicion_DD
+        End
+
+        // Restauramos la posición en la lista izquierda y refrescamos la lista derecha
+        Send FindByRowId of oposicionTotal_DD posicion.File_Number riPosicion
+        Send RefrescarPosicionesJugador riJugador
+    End_Procedure
+
+    // Elimina la posición indicada (o la seleccionada en la lista derecha) del jugador activo
+    Procedure QuitarPosicion String sRowIdParam
+        String sRowId
+        RowID riJugador riJP
+
+        If (not(HasRecord(ojugador_DD))) Begin
+            Procedure_Return
+        End
+
+        Get CurrentRowId of ojugador_DD to riJugador
+
+        If (sRowIdParam <> "") Begin
+            Move sRowIdParam to sRowId
+        End
+        Else Begin
+            WebGet psCurrentRowId of oPosicionesJugadorList to sRowId
+        End
+
+        If (sRowId = "") Begin
+            Send ShowInfoBox "Selecciona una posición del jugador para quitarla." "Aviso"
+            Procedure_Return
+        End
+
+        Move (DeserializeRowId(sRowId)) to riJP
+        Send FindByRowId of ojugadorposicion_DD jugadorposicion.File_Number riJP
+        If (HasRecord(ojugadorposicion_DD)) Begin
+            Send Request_Delete of ojugadorposicion_DD
+        End
+
+        // Posicionamos en el primer registro restante (o vacío si no quedan) y refrescamos
+        Send RefrescarPosicionesJugador riJugador
+    End_Procedure
+
+    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+        String sNombreCompleto
+        RowID riJugador
+
+        If (HasRecord(ojugador_DD)) Begin
+            Get CurrentRowId of ojugador_DD to riJugador
+            Move (Trim(jugador.Nombre) + " " + Trim(jugador.Apellido)) to sNombreCompleto
+            Send UpdateHTML of oJugadorInfoBox ("Jugador: " + htmlEncode(sNombreCompleto))
+        End
+
+        // Posicionamos el DDO independiente en el primer registro antes de refrescar la rejilla
+        Clear posicion
+        Send Request_Find of oposicionTotal_DD FIRST_RECORD posicion.File_Number 1
+        Send GridRefresh of oPosicionesTotalesList
+
+        Send RefrescarPosicionesJugador riJugador
+    End_Procedure
 
 End_Object
