@@ -123,15 +123,15 @@
   border-bottom: 1px solid #D9E2DF !important;
 }
 
-/* Filas neutras por defecto (sin resaltado azul inicial) */
-.DcList .WebList_Row,
-.DcList .WebList_Row.WebList_Selected {
+/* Filas neutras por defecto en listados generales (excluye SelectJugadorPosicion) */
+.DcList:not(.DcDualList) .WebList_Row,
+.DcList:not(.DcDualList) .WebList_Row.WebList_Selected {
   background-color: #FFFFFF !important;
   color: #10241E !important;
   transition: background-color 0.12s ease;
 }
 
-.DcList .WebList_Row td:first-child {
+.DcList:not(.DcDualList) .WebList_Row td:first-child {
   border-left: 4px solid transparent !important;
 }
 
@@ -248,4 +248,91 @@
 .HeaderPanel ul li.WebMenuItem:hover a {
   background-color: #E6F9F1 !important;
   color: #0A2E25 !important;
+}
+
+/* ==========================================================================
+   SPRINT 5: Vista Dual SelectJugadorPosicion (Listas + Botones centrados)
+   ========================================================================== */
+.DcDualPanel {
+    padding: 16px;
+}
+
+.DcDualHeader {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: #064e3b;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.DcDualList .WebList_Body {
+    min-height: 280px;
+}
+
+.DcDualActions {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    min-height: 280px;
+}
+
+.DcDualActions .WebGrp_Body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.DcDualBtn,
+.DcDualBtn button {
+    min-width: 88px !important;
+    min-height: 54px !important;
+    padding: 8px 14px !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    line-height: 1.25 !important;
+    white-space: pre-line !important;
+    text-align: center !important;
+}
+
+@media (max-width: 767px) {
+    .DcDualActions {
+        min-height: auto;
+        padding: 8px 0;
+    }
+    .DcDualActions .WebGrp_Body {
+        flex-direction: row;
+        justify-content: center;
+    }
+    .DcDualList .WebList_Body {
+        min-height: 180px;
+    }
+}
+
+/* Resaltado de fila seleccionada en SelectJugadorPosicion (variables nativas Df_Material - DataFlex 2025) */
+.DcDualList {
+  --df-MainDark: #0A2E25;
+  --df-MainRegular: #0F766E;
+  --df-MainMedium: #10B981;
+  --df-MainLight: #34D399;
+  --df-MainLight2: #A7F3D0;
+  --df-MainLight3: #D1FAE5;
+  --df-MainLight4: #E6F9F1;
+}
+
+/* Sustituye la línea vertical azul de Df_Material por barra verde corporativa */
+.DcList.DcDualList .WebList_Selected {
+    border-left: 4px solid #0A2E25 !important;
+    box-shadow: none !important;
+}
+
+.DcList.DcDualList .WebList_Selected td:first-child {
+    border-left: none !important;
 }
