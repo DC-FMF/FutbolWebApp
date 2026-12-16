@@ -1,4 +1,32 @@
-Use cWebResourceManager.pkg
+﻿Use cWebResourceManager.pkg
 
 Object oWebResourceManager is a cWebResourceManager
+
+    Procedure End_Construct_Object
+        String sBasePath sBlanco sNegro
+        Boolean bExists
+
+        Forward Send End_Construct_Object
+
+        Get psHome of (phoWorkspace(ghoApplication)) to sBasePath
+        Move (Trim(sBasePath)) to sBasePath
+        If (Right(sBasePath, 1) <> "\") Begin
+            Move (sBasePath + "\") to sBasePath
+        End
+
+        Move (sBasePath + "blanco") to sBlanco
+        File_Exist sBlanco bExists
+        If (not(bExists)) Begin
+            Make_Directory sBlanco
+        End
+        Send RegisterUploadFolder sBlanco
+
+        Move (sBasePath + "negro") to sNegro
+        File_Exist sNegro bExists
+        If (not(bExists)) Begin
+            Make_Directory sNegro
+        End
+        Send RegisterUploadFolder sNegro
+    End_Procedure
+
 End_Object

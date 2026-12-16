@@ -7,18 +7,9 @@ GroupCount=1
 HorizontalGroups=1
 [TabGroup0]
 GroupSize=40
-SelectedTab=20
+SelectedTab=4
 [Window0]
-Filename=Workspace Dashboard
-ViewType=101
-Top=21
-Left=0
-Bottom=828
-Right=2068
-TabIndex=0
-TabGroup=0
-[Window1]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\WebApp.src
+Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectJugador.wo
 ViewType=1
 Top=21
 Left=0
@@ -28,38 +19,7 @@ CursorLine=0
 CursorColumn=0
 TabIndex=1
 TabGroup=0
-[Window2]
-Filename=jugadorposicion
-ViewType=4
-Top=21
-Left=0
-Bottom=828
-Right=2068
-TabIndex=2
-TabGroup=0
-[Window3]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectJugador.wo
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=0
-CursorColumn=0
-TabIndex=3
-TabGroup=0
-[Window4]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomJugador.wo
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=0
-CursorColumn=0
-TabIndex=4
-TabGroup=0
-[Window5]
+[Window1]
 Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectEntrenador.wo
 ViewType=1
 Top=21
@@ -68,170 +28,38 @@ Bottom=828
 Right=2068
 CursorLine=0
 CursorColumn=0
-TabIndex=5
+TabIndex=2
 TabGroup=0
-[Window6]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomEntrenador.wo
+[Window2]
+Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\WebApp.src
 ViewType=1
 Top=21
 Left=0
 Bottom=828
 Right=2068
-CursorLine=0
-CursorColumn=0
-TabIndex=6
+CursorLine=209
+CursorColumn=29
+TabIndex=0
 TabGroup=0
-[Window7]
+[Window3]
 Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\Dashboard.wo
 ViewType=1
 Top=21
 Left=0
 Bottom=828
 Right=2068
-CursorLine=0
+CursorLine=137
 CursorColumn=0
-TabIndex=7
+TabIndex=3
 TabGroup=0
-[Window8]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomLiga.wo
+[Window4]
+Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SubirFiles.wo
 ViewType=1
 Top=21
 Left=0
 Bottom=828
 Right=2068
-CursorLine=0
-CursorColumn=0
-TabIndex=8
-TabGroup=0
-[Window9]
-Filename=C:\DataFlex Projects\FutbolWebApp\DDSrc\cequipoDataDictionary.dd
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=0
-CursorColumn=0
-TabIndex=9
-TabGroup=0
-[Window10]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectLiga.wo
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=0
-CursorColumn=0
-TabIndex=10
-TabGroup=0
-[Window11]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectEquipo.wo
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=0
-CursorColumn=0
-TabIndex=11
-TabGroup=0
-[Window12]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomEquipo.wo
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=23
-CursorColumn=26
-TabIndex=12
-TabGroup=0
-[Window13]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectPosicion.wo
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=0
-CursorColumn=0
-TabIndex=13
-TabGroup=0
-[Window14]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomPosicion.wo
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=4
-CursorColumn=16
-TabIndex=14
-TabGroup=0
-[Window15]
-Filename=C:\DataFlex Projects\FutbolWebApp\DDSrc\cligaDataDictionary.dd
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=0
-CursorColumn=0
-TabIndex=15
-TabGroup=0
-[Window16]
-Filename=C:\DataFlex Projects\FutbolWebApp\DDSrc\cposicionDataDictionary.dd
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=0
-CursorColumn=0
-TabIndex=16
-TabGroup=0
-[Window17]
-Filename=C:\DataFlex Projects\FutbolWebApp\DDSrc\cjugadorDataDictionary.dd
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=0
-CursorColumn=0
-TabIndex=17
-TabGroup=0
-[Window18]
-Filename=C:\DataFlex Projects\FutbolWebApp\DDSrc\centrenadorDataDictionary.dd
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=0
-CursorColumn=0
-TabIndex=18
-TabGroup=0
-[Window19]
-Filename=C:\DataFlex Projects\FutbolWebApp\DDSrc\cjugadorposicionDataDictionary.dd
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=0
-CursorColumn=0
-TabIndex=19
-TabGroup=0
-[Window20]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectJugadorPosicion.wo
-ViewType=1
-Top=21
-Left=0
-Bottom=828
-Right=2068
-CursorLine=151
-CursorColumn=36
-TabIndex=20
+CursorLine=161
+CursorColumn=10
+TabIndex=4
 TabGroup=0
