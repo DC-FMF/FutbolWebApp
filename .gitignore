@@ -8,3 +8,4 @@ AppHtml/Cache/
 AppHtml/*.log
 *.bak
 *.tmp
+Programs/*.log
