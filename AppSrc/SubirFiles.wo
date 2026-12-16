@@ -1,0 +1,170 @@
+﻿// C:\DataFlex Projects\FutbolWebApp\AppSrc\SubirFiles.wo
+// SubirFiles - Carga de documentos PDF en carpetas 'blanco' y 'negro'
+//
+
+Use cWebView.pkg
+Use cWebPanel.pkg
+Use cWebGroup.pkg
+Use cWebLabel.pkg
+Use cWebFileUploadButton.pkg
+Use cWebDragDropFileHelper.pkg
+
+Object oSubirFiles is a cWebView
+    Set psCaption to "Subir Ficheros PDF"
+    Set peWebViewStyle to wvsDrilldown
+    Set peViewType to vtUndefined
+    Set piColumnCount to 12
+    Set pbShowCaption to False
+    Set piMaxWidth to 1024
+    Set psCSSClass to "DcZoomView"
+
+
+    // Valida estrictamente extensión .pdf, asegura la carpeta destino y evita duplicados
+        Function ValidarYRutaPDF String sFileName String sCarpeta Returns String
+            String sExt sBasePath sFolderPath sFullPath sCleanName
+            Boolean bExists
+    
+            Move (Trim(sFileName)) to sCleanName
+            Move (Lowercase(Right(sCleanName, 4))) to sExt
+    
+            If (sExt <> ".pdf") Begin
+                Send ShowInfoBox ("Archivo rechazado: '" + sCleanName + "'. Solo se permiten archivos en formato PDF (.pdf).") "Formato no válido"
+                Function_Return ""
+            End
+    
+            Get psHome of (phoWorkspace(ghoApplication)) to sBasePath
+            Move (Trim(sBasePath)) to sBasePath
+            If (Right(sBasePath, 1) <> "\") Begin
+                Move (sBasePath + "\") to sBasePath
+            End
+    
+            Move (sBasePath + sCarpeta) to sFolderPath
+            File_Exist sFolderPath bExists
+            If (not(bExists)) Begin
+                Make_Directory sFolderPath
+            End
+    
+            Move (sFolderPath + "\" + sCleanName) to sFullPath
+            File_Exist sFullPath bExists
+            If (bExists) Begin
+                Send ShowInfoBox ("El archivo '" + sCleanName + "' ya existe en la carpeta '" + sCarpeta + "'. Renómbralo o sube otro documento.") "Archivo duplicado"
+                Function_Return ""
+            End
+    
+            Function_Return sFullPath
+        End_Function
+
+    Object oWebMainPanel is a cWebPanel
+        Set piColumnCount to 12
+        Set psCSSClass to "DcZoomPanel"
+
+        // 1. Zona de aterrizaje BLANCO (Drag & Drop -> carpeta 'blanco')
+        Object oDropBlancoGrp is a cWebGroup
+            Set psCaption to "Zona de aterrizaje BLANCO"
+            Set pbShowCaption to True
+            Set piColumnSpan to 12
+            Set piColumnIndex to 0
+            Set piColumnCount to 12
+            Set psCSSClass to "DcDropZone DcDropBlanco"
+
+            Object oDropBlancoLbl is a cWebLabel
+                Set psCaption to "Arrastra y suelta aquí archivos PDF para guardarlos en la carpeta 'blanco'."
+                Set piColumnSpan to 12
+                Set piColumnIndex to 0
+            End_Object
+        End_Object
+
+        // 2. Zona de aterrizaje NEGRO (Drag & Drop -> carpeta 'negro')
+        Object oDropNegroGrp is a cWebGroup
+            Set psCaption to "Zona de aterrizaje NEGRO"
+            Set pbShowCaption to True
+            Set piColumnSpan to 12
+            Set piColumnIndex to 0
+            Set piColumnCount to 12
+            Set psCSSClass to "DcDropZone DcDropNegro"
+
+            Object oDropNegroLbl is a cWebLabel
+                Set psCaption to "Arrastra y suelta aquí archivos PDF para guardarlos en la carpeta 'negro'."
+                Set piColumnSpan to 12
+                Set piColumnIndex to 0
+            End_Object
+        End_Object
+
+        // 3. Zona de aterrizaje Botón (Selector de archivos -> carpeta 'blanco')
+        Object oBotonBlancoGrp is a cWebGroup
+            Set psCaption to "Zona de aterrizaje Botón"
+            Set pbShowCaption to True
+            Set piColumnSpan to 12
+            Set piColumnIndex to 0
+            Set piColumnCount to 12
+            Set psCSSClass to "DcDropZone DcDropVerde"
+
+            Object oBotonBlancoLbl is a cWebLabel
+                Set psCaption to "Selecciona uno o varios archivos PDF para subirlos a la carpeta 'blanco':"
+                Set piColumnSpan to 12
+                Set piColumnIndex to 0
+            End_Object
+
+            Object oUploadBlancoBtn is a cWebFileUploadButton
+                Set psCaption to "Subida de fichero(s)"
+                Set piColumnSpan to 4
+                Set piColumnIndex to 4
+                Set psAccept to ".pdf"
+                Set pbMultiFile to True
+                Set psCSSClass to "AppBtn DcBtnUploadWhite"
+
+                Function OnFileUpload String sFileName Integer iBytes String sMime Returns String
+                    String sPath
+                    Get ValidarYRutaPDF sFileName "blanco" to sPath
+                    Function_Return sPath
+                End_Function
+
+                Procedure OnFileFinished String sFileName String sLocalPath
+                    WebSet psCaption of oEstadoLbl to ("Subido por botón a 'blanco': " + sFileName)
+                    Send ShowInfoBox ("Archivo PDF guardado en 'blanco': " + sFileName) "Subida completada"
+                End_Procedure
+            End_Object
+        End_Object
+
+        // Etiqueta informativa de último resultado
+        Object oEstadoLbl is a cWebLabel
+            Set psCaption to "Listo para recibir archivos PDF."
+            Set piColumnSpan to 12
+            Set piColumnIndex to 0
+            Set psCSSClass to "DcUploadStatus"
+        End_Object
+    End_Object
+
+        // Helper Drag & Drop para la carpeta 'blanco'
+            Object oDragDropBlanco is a cWebDragDropFileHelper
+                Send RegisterDropTarget oDropBlancoGrp C_WebDropOnControl
+        
+                Function OnFileDrop String sFileName BigInt iBytes String sMime Handle hoDropTarget WebDropPosition eDropPosition Returns String
+                    String sPath
+                    Get ValidarYRutaPDF sFileName "blanco" to sPath
+                    Function_Return sPath
+                End_Function
+        
+                Procedure OnFileFinished String sFileName String sLocalPath
+                    WebSet psCaption of oEstadoLbl to ("Arrastrado correctamente a 'blanco': " + sFileName)
+                    Send ShowInfoBox ("Archivo PDF arrastrado a 'blanco': " + sFileName) "Subida completada"
+                End_Procedure
+            End_Object
+        
+            // Helper Drag & Drop para la carpeta 'negro'
+            Object oDragDropNegro is a cWebDragDropFileHelper
+                Send RegisterDropTarget oDropNegroGrp C_WebDropOnControl
+        
+                Function OnFileDrop String sFileName BigInt iBytes String sMime Handle hoDropTarget WebDropPosition eDropPosition Returns String
+                    String sPath
+                    Get ValidarYRutaPDF sFileName "negro" to sPath
+                    Function_Return sPath
+                End_Function
+        
+                Procedure OnFileFinished String sFileName String sLocalPath
+                    WebSet psCaption of oEstadoLbl to ("Arrastrado correctamente a 'negro': " + sFileName)
+                    Send ShowInfoBox ("Archivo PDF arrastrado a 'negro': " + sFileName) "Subida completada"
+                End_Procedure
+            End_Object
+
+End_Object

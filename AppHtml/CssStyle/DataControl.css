@@ -378,3 +378,86 @@
     background-color: #D1FAE5 !important;
     border-color: #34D399 !important;
 }
+
+/* =========================================================
+   SPRINT 6 - BLOQUE 2: Vista oSubirFiles (blanco, negro, verde)
+   ========================================================= */
+.DcDropZone {
+    margin-bottom: 16px !important;
+}
+
+.DcDropZone > .WebCon_Inner {
+    min-height: 120px !important;
+    border-radius: 10px !important;
+    padding: 16px 20px !important;
+    box-shadow: 0 2px 8px rgba(10, 46, 37, 0.12) !important;
+    box-sizing: border-box !important;
+}
+
+.DcDropZone .WebCon_Content,
+.DcDropZone .WebCon_Sizer,
+.DcDropZone .WebGrp_Body,
+.DcDropZone .WebContainer,
+.DcDropZone .WebLabel {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.DcDropZone .WebGrp_Caption {
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    margin-bottom: 8px !important;
+    background-color: transparent !important;
+}
+
+/* 1. Zona BLANCO (fondo blanco, texto oscuro) */
+.DcDropBlanco > .WebCon_Inner {
+    background-color: #FFFFFF !important;
+    border: 2px dashed #0A2E25 !important;
+}
+
+.DcDropBlanco .WebGrp_Caption,
+.DcDropBlanco .WebLabel_content {
+    color: #0A2E25 !important;
+}
+
+/* 2. Zona NEGRO (fondo negro, texto blanco) */
+.DcDropNegro > .WebCon_Inner {
+    background-color: #111827 !important;
+    border: 2px dashed #9CA3AF !important;
+}
+
+.DcDropNegro .WebGrp_Caption,
+.DcDropNegro .WebLabel_content {
+    color: #FFFFFF !important;
+}
+
+/* 3. Zona BOTÓN (fondo verde DataControl, texto blanco) */
+.DcDropVerde > .WebCon_Inner {
+    background-color: #0E5A46 !important;
+    border: 2px solid #34D399 !important;
+}
+
+.DcDropVerde .WebGrp_Caption,
+.DcDropVerde .WebLabel_content {
+    color: #FFFFFF !important;
+}
+
+.DcBtnUploadWhite button {
+    background-color: #34D399 !important;
+    color: #0A2E25 !important;
+    font-weight: 700 !important;
+    border: none !important;
+    border-radius: 6px !important;
+}
+
+.DcBtnUploadWhite button:hover {
+    background-color: #6EE7B7 !important;
+}
+
+.DcUploadStatus .WebLabel_content {
+    color: #0A2E25 !important;
+    font-weight: 600 !important;
+    padding: 8px 4px !important;
+}
